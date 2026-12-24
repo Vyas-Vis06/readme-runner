@@ -3,7 +3,7 @@
 ## Installation
 
 ```bash
-python -c "import notes"
+pip install .
 ```
 
 ## Usage

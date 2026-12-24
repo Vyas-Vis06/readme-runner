@@ -1,8 +1,12 @@
 # Weather report
 
-## Usage
+## Installation
 
-No installation is needed.
+```bash
+pip install -r requirements.txt
+```
+
+## Usage
 
 ```bash
 python weather.py
