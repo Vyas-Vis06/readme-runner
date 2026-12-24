@@ -34,47 +34,55 @@
    "code": "pip3 install thefuck --user",
    "status": "passed",
    "category": "",
-   "output": "Collecting thefuck\n  Downloading thefuck-3.32-py2.py3-none-any.whl.metadata (28 kB)\nCollecting psutil (from thefuck)\n  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)\nCollecting colorama (from thefuck)\n  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)\nCollecting six (from thefuck)\n  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)\nCollecting decorator (from thefuck)\n  Downloading decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)\nCollecting pyte (from thefuck)\n  Downloading pyte-0.8.2-py3-none-any.whl.metadata (3.0 kB)\nCollecting wcwidth (from pyte->thefuck)\n  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)\nDownloading thefuck-3.32-py2.py3-none-any.whl (127 kB)\nDownloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nDownloading decorator-5.3.2-py3-none-any.whl (11 kB)\nDownloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)\nDownloading pyte-0.8.2-py3-none-any.whl (31 kB)\nDownloading six-1.17.0-py2.py3-none-any.whl (11 kB)\nDownloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 827.3/827.3 kB 107.8 MB/s eta 0:00:00\nInstalling collected packages: wcwidth, six, psutil, decorator, colorama, pyte, thefuck\nSuccessfully installed colorama-0.4.6 decorator-5.3.2 psutil-7.2.2 pyte-0.8.2 six-1.17.0 thefuck-3.32 wcwidth-0.9.6"
+   "output": "Collecting thefuck\n  Downloading thefuck-3.32-py2.py3-none-any.whl.metadata (28 kB)\nCollecting psutil (from thefuck)\n  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)\nCollecting colorama (from thefuck)\n  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)\nCollecting six (from thefuck)\n  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)\nCollecting decorator (from thefuck)\n  Downloading decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)\nCollecting pyte (from thefuck)\n  Downloading pyte-0.8.2-py3-none-any.whl.metadata (3.0 kB)\nCollecting wcwidth (from pyte->thefuck)\n  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)\nDownloading thefuck-3.32-py2.py3-none-any.whl (127 kB)\nDownloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nDownloading decorator-5.3.2-py3-none-any.whl (11 kB)\nDownloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)\nDownloading pyte-0.8.2-py3-none-any.whl (31 kB)\nDownloading six-1.17.0-py2.py3-none-any.whl (11 kB)\nDownloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 827.3/827.3 kB 34.5 MB/s eta 0:00:00\nInstalling collected packages: wcwidth, six, psutil, decorator, colorama, pyte, thefuck\nSuccessfully installed colorama-0.4.6 decorator-5.3.2 psutil-7.2.2 pyte-0.8.2 six-1.17.0 thefuck-3.32 wcwidth-0.9.6"
   },
   {
    "line": 132,
    "kind": "shell",
    "code": "pkg install thefuck",
-   "status": "failed",
-   "category": "missing-command",
-   "output": "/tmp/rr/driver.sh: line 63: pkg: command not found"
+   "status": "skipped",
+   "category": "other platform",
+   "output": ""
   },
   {
    "line": 137,
    "kind": "shell",
    "code": "crew install thefuck",
-   "status": "not run",
-   "category": "",
+   "status": "skipped",
+   "category": "other platform",
    "output": ""
   },
   {
    "line": 148,
    "kind": "shell",
    "code": "pip install thefuck",
-   "status": "not run",
+   "status": "passed",
    "category": "",
-   "output": ""
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: thefuck in /tmp/home/.local/lib/python3.12/site-packages (3.32)\nRequirement already satisfied: psutil in /tmp/home/.local/lib/python3.12/site-packages (from thefuck) (7.2.2)\nRequirement already satisfied: colorama in /tmp/home/.local/lib/python3.12/site-packages (from thefuck) (0.4.6)\nRequirement already satisfied: six in /tmp/home/.local/lib/python3.12/site-packages (from thefuck) (1.17.0)\nRequirement already satisfied: decorator in /tmp/home/.local/lib/python3.12/site-packages (from thefuck) (5.3.2)\nRequirement already satisfied: pyte in /tmp/home/.local/lib/python3.12/site-packages (from thefuck) (0.8.2)\nRequirement already satisfied: wcwidth in /tmp/home/.local/lib/python3.12/site-packages (from pyte->thefuck) (0.9.6)"
   },
   {
    "line": 158,
    "kind": "shell",
-   "code": "eval $(thefuck --alias)\n# You can use whatever you want as an alias, like for Mondays:\neval $(thefuck --alias FUCK)",
-   "status": "not run",
+   "code": "eval $(thefuck --alias)",
+   "status": "passed",
    "category": "",
-   "output": ""
+   "output": "Traceback (most recent call last):\n  File \"/tmp/home/.local/bin/thefuck\", line 5, in <module>\n    from thefuck.entrypoints.main import main\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/entrypoints/main.py\", line 2, in <module>\n    from ..system import init_output\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/system/__init__.py\", line 7, in <module>\n    from .unix import *  # noqa: F401,F403\n    ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/system/unix.py\", line 6, in <module>\n    from distutils.spawn import find_executable\nModuleNotFoundError: No module named 'distutils'"
+  },
+  {
+   "line": 160,
+   "kind": "shell",
+   "code": "eval $(thefuck --alias FUCK)",
+   "status": "passed",
+   "category": "",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/home/.local/bin/thefuck\", line 5, in <module>\n    from thefuck.entrypoints.main import main\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/entrypoints/main.py\", line 2, in <module>\n    from ..system import init_output\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/system/__init__.py\", line 7, in <module>\n    from .unix import *  # noqa: F401,F403\n    ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/system/unix.py\", line 6, in <module>\n    from distutils.spawn import find_executable\nModuleNotFoundError: No module named 'distutils'"
   },
   {
    "line": 171,
    "kind": "shell",
    "code": "fuck --yeah",
-   "status": "not run",
-   "category": "",
-   "output": ""
+   "status": "failed",
+   "category": "missing-dependency",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/home/.local/bin/fuck\", line 5, in <module>\n    from thefuck.entrypoints.not_configured import main\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/entrypoints/not_configured.py\", line 2, in <module>\n    from ..system import init_output\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/system/__init__.py\", line 7, in <module>\n    from .unix import *  # noqa: F401,F403\n    ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/thefuck/system/unix.py\", line 6, in <module>\n    from distutils.spawn import find_executable\nModuleNotFoundError: No module named 'distutils'"
   },
   {
    "line": 177,

@@ -2,15 +2,15 @@
  "repo": "kennethreitz/records",
  "commit": "ea4273695cee6da42edf1cb294d1f2a4505470fc",
  "readme": "README.md",
- "verdict": "defect",
+ "verdict": "blocked",
  "steps": [
   {
    "line": 23,
    "kind": "python",
    "code": "import records\n\ndb = records.Database('postgres://...')\nrows = db.query('select * from active_users')    # or db.query_file('sqls/active-users.sql')",
    "status": "failed",
-   "category": "missing-dependency",
-   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 23, in <module>\n  File \"/tmp/repo/records.py\", line 9, in <module>\n    import tablib\nModuleNotFoundError: No module named 'tablib'"
+   "category": "no-install-step",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 23, in <module>\n  File \"/tmp/repo/records.py\", line 9, in <module>\n    import tablib\nModuleNotFoundError: No module named 'tablib'"
   },
   {
    "line": 32,

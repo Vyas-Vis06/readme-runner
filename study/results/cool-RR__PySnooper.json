@@ -2,7 +2,7 @@
  "repo": "cool-RR/PySnooper",
  "commit": "4be5c156ffc3315011c42ba521c4d8487052d289",
  "readme": "README.md",
- "verdict": "defect",
+ "verdict": "pass",
  "steps": [
   {
    "line": 20,
@@ -10,7 +10,7 @@
    "code": "import pysnooper\n\n@pysnooper.snoop()\ndef number_to_bits(number):\n    if number:\n        bits = []\n        while number:\n            number, remainder = divmod(number, 2)\n            bits.insert(0, remainder)\n        return bits\n    else:\n        return [0]\n\nnumber_to_bits(6)",
    "status": "passed",
    "category": "",
-   "output": "\u001b[33m\u001b[2mSource path:... \u001b[22mREADME\u001b[0m\n\u001b[32m\u001b[2mStarting var:.. \u001b[22mnumber = 6\u001b[0m\n\u001b[2m19:04:10.882609 call        22\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:04:10.882779 line        24\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:04:10.882833 line        25\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mbits = []\u001b[0m\n\u001b[2m19:04:10.882877 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:04:10.882940 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 3\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mremainder = 0\u001b[0m\n\u001b[2m19:04:10.882980 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [0]\u001b[0m\n\u001b[2m19:04:10.883067 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:04:10.883139 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 1\u001b[0m\n\u001b[32m\u001b[2mModified var:.. \u001b[22mremainder = 1\u001b[0m\n\u001b[2m19:04:10.883182 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [1, 0]\u001b[0m\n\u001b[2m19:04:10.883267 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:04:10.883339 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 0\u001b[0m\n\u001b[2m19:04:10.883384 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [1, 1, 0]\u001b[0m\n\u001b[2m19:04:10.883452 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:04:10.883530 line        29\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:04:10.883584 return      29\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[36m\u001b[2mReturn value:.. \u001b[22m[1, 1, 0]\u001b[0m\n\u001b[33m\u001b[2mElapsed time: \u001b[22m00:00:00.001126\u001b[0m"
+   "output": "\u001b[33m\u001b[2mSource path:... \u001b[22mREADME\u001b[0m\n\u001b[32m\u001b[2mStarting var:.. \u001b[22mnumber = 6\u001b[0m\n\u001b[2m19:11:36.734133 call        22\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.734361 line        24\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.734467 line        25\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mbits = []\u001b[0m\n\u001b[2m19:11:36.734571 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.734742 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 3\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mremainder = 0\u001b[0m\n\u001b[2m19:11:36.734884 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [0]\u001b[0m\n\u001b[2m19:11:36.734997 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.735045 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 1\u001b[0m\n\u001b[32m\u001b[2mModified var:.. \u001b[22mremainder = 1\u001b[0m\n\u001b[2m19:11:36.735073 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [1, 0]\u001b[0m\n\u001b[2m19:11:36.735114 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.735147 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 0\u001b[0m\n\u001b[2m19:11:36.735169 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [1, 1, 0]\u001b[0m\n\u001b[2m19:11:36.735199 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.735228 line        29\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.735250 return      29\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[36m\u001b[2mReturn value:.. \u001b[22m[1, 1, 0]\u001b[0m\n\u001b[33m\u001b[2mElapsed time: \u001b[22m00:00:00.001239\u001b[0m"
   },
   {
    "line": 42,
@@ -18,7 +18,7 @@
    "code": "import pysnooper\nimport random\n\ndef foo():\n    lst = []\n    for i in range(10):\n        lst.append(random.randrange(1, 1000))\n\n    with pysnooper.snoop():\n        lower = min(lst)\n        upper = max(lst)\n        mid = (lower + upper) / 2\n        print(lower, mid, upper)\n\nfoo()",
    "status": "passed",
    "category": "",
-   "output": "\u001b[33m\u001b[2mSource path:... \u001b[22mREADME\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mlst = [143, 154, 590, 761, 320, 706, 913, 607, 533, 591]\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mi = 9\u001b[0m\n\u001b[2m19:04:11.017329 line        51\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mlower = 143\u001b[0m\n\u001b[2m19:04:11.017421 line        52\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mupper = 913\u001b[0m\n\u001b[2m19:04:11.017460 line        53\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mmid = 528.0\u001b[0m\n\u001b[2m19:04:11.017493 line        54\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:04:11.017551 line        50\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[33m\u001b[2mElapsed time: \u001b[22m00:00:00.000285\u001b[0m\n143 528.0 913"
+   "output": "\u001b[33m\u001b[2mSource path:... \u001b[22mREADME\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mlst = [664, 470, 730, 241, 737, 640, 776, 480, 465, 971]\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mi = 9\u001b[0m\n\u001b[2m19:11:36.976583 line        51\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mlower = 241\u001b[0m\n\u001b[2m19:11:36.976738 line        52\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mupper = 971\u001b[0m\n\u001b[2m19:11:36.977013 line        53\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mmid = 606.0\u001b[0m\n\u001b[2m19:11:36.977184 line        54\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.977347 line        50\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[33m\u001b[2mElapsed time: \u001b[22m00:00:00.000934\u001b[0m\n241 606.0 971"
   },
   {
    "line": 105,
@@ -32,24 +32,24 @@
    "line": 113,
    "kind": "shell",
    "code": "conda install -c conda-forge pysnooper",
-   "status": "failed",
-   "category": "missing-command",
-   "output": "/tmp/rr/driver.sh: line 63: conda: command not found"
+   "status": "skipped",
+   "category": "needs conda",
+   "output": ""
   },
   {
    "line": 119,
    "kind": "shell",
    "code": "yay -S python-pysnooper",
-   "status": "not run",
-   "category": "",
+   "status": "skipped",
+   "category": "other platform",
    "output": ""
   },
   {
    "line": 125,
    "kind": "shell",
    "code": "dnf install python3-pysnooper",
-   "status": "not run",
-   "category": "",
+   "status": "skipped",
+   "category": "needs root",
    "output": ""
   }
  ],

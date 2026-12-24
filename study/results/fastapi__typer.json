@@ -2,31 +2,31 @@
  "repo": "fastapi/typer",
  "commit": "22c3b597b15ea3d154108adaff709ac3de299fcb",
  "readme": "README.md",
- "verdict": "defect",
+ "verdict": "blocked",
  "steps": [
   {
    "line": 52,
    "kind": "shell",
    "code": "uv add typer",
-   "status": "failed",
-   "category": "missing-command",
-   "output": "/tmp/rr/driver.sh: line 63: uv: command not found"
+   "status": "skipped",
+   "category": "needs uv",
+   "output": ""
   },
   {
    "line": 69,
    "kind": "python",
    "code": "def main(name: str):\n    print(f\"Hello {name}\")",
-   "status": "not run",
+   "status": "passed",
    "category": "",
    "output": ""
   },
   {
-   "line": 82,
+   "line": 83,
    "kind": "shell",
-   "code": "typer main.py run\n\n\n\n\n\n\n\n\n\n\ntyper main.py run --help\n\n\n\n\n\n\n\n\n\n\n\n\n\ntyper main.py run Camila",
-   "status": "not run",
-   "category": "",
-   "output": ""
+   "code": "typer main.py run",
+   "status": "failed",
+   "category": "no-install-step",
+   "output": "/tmp/rr/driver.sh: line 63: typer: command not found"
   },
   {
    "line": 126,

@@ -114,7 +114,7 @@
    "code": "print(tabulate(table, headers, tablefmt=\"github\"))",
    "status": "passed",
    "category": "",
-   "output": "| item   |   qty |\n|:-------|------:|\n| spam   |    42 |\n| eggs   |   451 |\n| bacon  |     0 |"
+   "output": "| item   |   qty |\n|--------|-------|\n| spam   |    42 |\n| eggs   |   451 |\n| bacon  |     0 |"
   },
   {
    "line": 253,
@@ -274,7 +274,7 @@
    "code": "print(tabulate(table, headers, tablefmt=\"asciidoc\"))",
    "status": "passed",
    "category": "",
-   "output": "[cols=\"<8,>7\",options=\"header\"]\n|====\n| item   |   qty\n| spam   |    42\n| eggs   |   451\n| bacon  |     0\n|===="
+   "output": "[cols=\"<8,>7\",options=\"header\"]\n|====\n| item   |   qty \n| spam   |    42 \n| eggs   |   451 \n| bacon  |     0 \n|===="
   },
   {
    "line": 518,
@@ -314,7 +314,7 @@
    "code": "print(tabulate(table, headers, tablefmt=\"moinmoin\"))",
    "status": "passed",
    "category": "",
-   "output": "||<style=\"text-align: left;\"> ''' item   ''' ||<style=\"text-align: right;\"> '''   qty ''' ||\n||<style=\"text-align: left;\">  spam    ||<style=\"text-align: right;\">     42  ||\n||<style=\"text-align: left;\">  eggs    ||<style=\"text-align: right;\">    451  ||\n||<style=\"text-align: left;\">  bacon   ||<style=\"text-align: right;\">      0  ||"
+   "output": "|| ''' item   ''' ||<style=\"text-align: right;\"> '''   qty ''' ||\n||  spam    ||<style=\"text-align: right;\">     42  ||\n||  eggs    ||<style=\"text-align: right;\">    451  ||\n||  bacon   ||<style=\"text-align: right;\">      0  ||"
   },
   {
    "line": 590,
@@ -330,7 +330,7 @@
    "code": "print(tabulate(table, headers, tablefmt=\"html\"))",
    "status": "passed",
    "category": "",
-   "output": "<table>\n<thead>\n<tr><th style=\"text-align: left;\">item  </th><th style=\"text-align: right;\">  qty</th></tr>\n</thead>\n<tbody>\n<tr><td style=\"text-align: left;\">spam  </td><td style=\"text-align: right;\">   42</td></tr>\n<tr><td style=\"text-align: left;\">eggs  </td><td style=\"text-align: right;\">  451</td></tr>\n<tr><td style=\"text-align: left;\">bacon </td><td style=\"text-align: right;\">    0</td></tr>\n</tbody>\n</table>"
+   "output": "<table>\n<thead>\n<tr><th>item  </th><th style=\"text-align: right;\">  qty</th></tr>\n</thead>\n<tbody>\n<tr><td>spam  </td><td style=\"text-align: right;\">   42</td></tr>\n<tr><td>eggs  </td><td style=\"text-align: right;\">  451</td></tr>\n<tr><td>bacon </td><td style=\"text-align: right;\">    0</td></tr>\n</tbody>\n</table>"
   },
   {
    "line": 623,
@@ -426,7 +426,7 @@
    "code": "pip install tabulate[widechars]",
    "status": "passed",
    "category": "",
-   "output": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: tabulate[widechars] in /tmp/home/.local/lib/python3.12/site-packages (0.10.0)\nCollecting wcwidth (from tabulate[widechars])\n  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)\nDownloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 827.3/827.3 kB 51.0 MB/s eta 0:00:00\nInstalling collected packages: wcwidth\nSuccessfully installed wcwidth-0.9.6"
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: tabulate[widechars] in /tmp/home/.local/lib/python3.12/site-packages (0.10.0)\nCollecting wcwidth (from tabulate[widechars])\n  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)\nDownloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 827.3/827.3 kB 29.8 MB/s eta 0:00:00\nInstalling collected packages: wcwidth\nSuccessfully installed wcwidth-0.9.6"
   },
   {
    "line": 841,
@@ -450,7 +450,7 @@
    "code": "print(tabulate(table, headers, tablefmt=\"plain\"))",
    "status": "failed",
    "category": "other",
-   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 874, in <module>\nTypeError: 'module' object is not callable. Did you mean: 'tabulate.tabulate(...)'?"
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 874, in <module>\nTypeError: 'module' object is not callable. Did you mean: 'tabulate.tabulate(...)'?"
   },
   {
    "line": 886,
