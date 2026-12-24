@@ -24,7 +24,7 @@ SHELL_PLACEHOLDER = re.compile(r"<[A-Za-z][\w.:/-]*>|(?<!\$)\{\w+\}|\[(?:options
 
 SHELL_RULES = [
     ("needs root", re.compile(r"(?:^|[;&|]\s*)\s*(?:sudo|su|apt|apt-get|yum|dnf|apk|pacman|zypper)\s", re.M)),
-    ("other platform", re.compile(r"(?:^|[;&|]\s*)\s*(?:brew|port|choco|scoop|winget|pkg|snap|emerge|nix-env|guix)\s", re.M)),
+    ("other platform", re.compile(r"(?:^|[;&|]\s*)\s*(?:brew|port|choco|scoop|winget|pkg|snap|emerge|nix-env|guix|yay|paru|crew)\s", re.M)),
     ("needs Docker", re.compile(r"(?:^|[;&|]\s*)\s*(?:docker|docker-compose|podman)\s", re.M)),
 ]
 

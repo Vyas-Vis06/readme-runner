@@ -108,6 +108,7 @@ class SkipRulesTest(unittest.TestCase):
             "black {source_file}": "needs user-specific value",
             "echo ${HOME} {a,b}": "",
             "pkg install jq": "other platform",
+            "yay -S jq": "other platform",
         }
         for command, reason in cases.items():
             self.assertEqual(shell_skip_reason(command), reason, command)

@@ -14,7 +14,10 @@ import sys
 
 *earlier, current = sys.argv[1:]
 sys.argv = [""]
-sys.path[0] = os.getcwd()  # import from the project, not from this script's folder
+# Installed packages win over the project folder: after "pip install x" a reader
+# uses the installed x, not a source checkout that may need a build first.
+sys.path[0:1] = []
+sys.path.append(os.getcwd())
 namespace = {"__name__": "__main__"}
 
 
