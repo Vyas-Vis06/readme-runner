@@ -1,11 +1,11 @@
 name: Study
 
-# Runs on demand, or when the project list changes on the study branch.
+# Runs on demand, or when the tool or the project list changes on the study branch.
 on:
   workflow_dispatch:
   push:
     branches: [feat/study]
-    paths: [study/repos.txt, study/run_study.py]
+    paths: [study/repos.txt, study/run_study.py, "readmerunner/**", .github/workflows/study.yml]
 
 permissions:
   contents: read
