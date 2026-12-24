@@ -1,0 +1,57 @@
+{
+ "repo": "cool-RR/PySnooper",
+ "commit": "4be5c156ffc3315011c42ba521c4d8487052d289",
+ "readme": "README.md",
+ "verdict": "pass",
+ "steps": [
+  {
+   "line": 20,
+   "kind": "python",
+   "code": "import pysnooper\n\n@pysnooper.snoop()\ndef number_to_bits(number):\n    if number:\n        bits = []\n        while number:\n            number, remainder = divmod(number, 2)\n            bits.insert(0, remainder)\n        return bits\n    else:\n        return [0]\n\nnumber_to_bits(6)",
+   "status": "passed",
+   "category": "",
+   "output": "\u001b[33m\u001b[2mSource path:... \u001b[22mREADME\u001b[0m\n\u001b[32m\u001b[2mStarting var:.. \u001b[22mnumber = 6\u001b[0m\n\u001b[2m19:11:36.734133 call        22\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.734361 line        24\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.734467 line        25\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mbits = []\u001b[0m\n\u001b[2m19:11:36.734571 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.734742 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 3\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mremainder = 0\u001b[0m\n\u001b[2m19:11:36.734884 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [0]\u001b[0m\n\u001b[2m19:11:36.734997 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.735045 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 1\u001b[0m\n\u001b[32m\u001b[2mModified var:.. \u001b[22mremainder = 1\u001b[0m\n\u001b[2m19:11:36.735073 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [1, 0]\u001b[0m\n\u001b[2m19:11:36.735114 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.735147 line        27\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mnumber = 0\u001b[0m\n\u001b[2m19:11:36.735169 line        28\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mModified var:.. \u001b[22mbits = [1, 1, 0]\u001b[0m\n\u001b[2m19:11:36.735199 line        26\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.735228 line        29\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.735250 return      29\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[36m\u001b[2mReturn value:.. \u001b[22m[1, 1, 0]\u001b[0m\n\u001b[33m\u001b[2mElapsed time: \u001b[22m00:00:00.001239\u001b[0m"
+  },
+  {
+   "line": 42,
+   "kind": "python",
+   "code": "import pysnooper\nimport random\n\ndef foo():\n    lst = []\n    for i in range(10):\n        lst.append(random.randrange(1, 1000))\n\n    with pysnooper.snoop():\n        lower = min(lst)\n        upper = max(lst)\n        mid = (lower + upper) / 2\n        print(lower, mid, upper)\n\nfoo()",
+   "status": "passed",
+   "category": "",
+   "output": "\u001b[33m\u001b[2mSource path:... \u001b[22mREADME\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mlst = [664, 470, 730, 241, 737, 640, 776, 480, 465, 971]\u001b[0m\n\u001b[32m\u001b[2mNew var:....... \u001b[22mi = 9\u001b[0m\n\u001b[2m19:11:36.976583 line        51\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mlower = 241\u001b[0m\n\u001b[2m19:11:36.976738 line        52\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mupper = 971\u001b[0m\n\u001b[2m19:11:36.977013 line        53\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[32m\u001b[2mNew var:....... \u001b[22mmid = 606.0\u001b[0m\n\u001b[2m19:11:36.977184 line        54\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[2m19:11:36.977347 line        50\u001b[0m SOURCE IS UNAVAILABLE\n\u001b[33m\u001b[2mElapsed time: \u001b[22m00:00:00.000934\u001b[0m\n241 606.0 971"
+  },
+  {
+   "line": 105,
+   "kind": "shell",
+   "code": "pip install pysnooper",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting pysnooper\n  Downloading PySnooper-1.2.3-py2.py3-none-any.whl.metadata (5.6 kB)\nDownloading PySnooper-1.2.3-py2.py3-none-any.whl (15 kB)\nInstalling collected packages: pysnooper\nSuccessfully installed pysnooper-1.2.3"
+  },
+  {
+   "line": 113,
+   "kind": "shell",
+   "code": "conda install -c conda-forge pysnooper",
+   "status": "skipped",
+   "category": "needs conda",
+   "output": ""
+  },
+  {
+   "line": 119,
+   "kind": "shell",
+   "code": "yay -S python-pysnooper",
+   "status": "skipped",
+   "category": "other platform",
+   "output": ""
+  },
+  {
+   "line": 125,
+   "kind": "shell",
+   "code": "dnf install python3-pysnooper",
+   "status": "skipped",
+   "category": "needs root",
+   "output": ""
+  }
+ ],
+ "static": []
+}

@@ -1,0 +1,17 @@
+{
+ "repo": "gruns/icecream",
+ "commit": "35afb74368ec2e4b1479b44df7cd36aacff3c4b1",
+ "readme": "README.md",
+ "verdict": "pass",
+ "steps": [
+  {
+   "line": 461,
+   "kind": "shell",
+   "code": "pip install icecream",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting icecream\n  Downloading icecream-2.3.1-py3-none-any.whl.metadata (1.5 kB)\nCollecting colorama>=0.3.9 (from icecream)\n  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)\nCollecting pygments>=2.2.0 (from icecream)\n  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)\nCollecting executing>=2.1.0 (from icecream)\n  Downloading executing-2.3.0-py3-none-any.whl.metadata (9.1 kB)\nCollecting asttokens>=2.0.1 (from icecream)\n  Downloading asttokens-3.0.2-py3-none-any.whl.metadata (5.7 kB)\nDownloading icecream-2.3.1-py3-none-any.whl (11 kB)\nDownloading asttokens-3.0.2-py3-none-any.whl (28 kB)\nDownloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nDownloading executing-2.3.0-py3-none-any.whl (29 kB)\nDownloading pygments-2.21.1-py3-none-any.whl (1.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.3/1.3 MB 93.0 MB/s eta 0:00:00\nInstalling collected packages: pygments, executing, colorama, asttokens, icecream\nSuccessfully installed asttokens-3.0.2 colorama-0.4.6 executing-2.3.0 icecream-2.3.1 pygments-2.21.1"
+  }
+ ],
+ "static": []
+}

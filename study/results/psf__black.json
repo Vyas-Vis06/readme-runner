@@ -1,0 +1,41 @@
+{
+ "repo": "psf/black",
+ "commit": "4f532033590f2d116c921e9572df98036193ff19",
+ "readme": "README.md",
+ "verdict": "pass",
+ "steps": [
+  {
+   "line": 41,
+   "kind": "shell",
+   "code": "pip install black",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting black\n  Downloading black-26.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (124 kB)\nCollecting click>=8.0.0 (from black)\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting mypy-extensions>=0.4.3 (from black)\n  Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)\nCollecting packaging>=22.0 (from black)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting pathspec>=1.0.0 (from black)\n  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)\nCollecting platformdirs>=2 (from black)\n  Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)\nCollecting pytokens~=0.4.0 (from black)\n  Downloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)\nDownloading black-26.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (2.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.1/2.1 MB 64.7 MB/s eta 0:00:00\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\nDownloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\nDownloading pathspec-1.1.1-py3-none-any.whl (57 kB)\nDownloading platformdirs-4.16.0-py3-none-any.whl (95 kB)\nDownloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)\nInstalling collected packages: pytokens, platformdirs, pathspec, packaging, mypy-extensions, click, black\nSuccessfully installed black-26.12.0 click-8.5.1 mypy-extensions-1.2.0 packaging-26.4 pathspec-1.1.1 platformdirs-4.16.0 pytokens-0.4.1"
+  },
+  {
+   "line": 43,
+   "kind": "shell",
+   "code": "pip install \"black[jupyter]\"",
+   "status": "passed",
+   "category": "",
+   "output": "any.whl.metadata (1.5 kB)\nCollecting jedi>=0.18.2 (from ipython>=7.8.0->black[jupyter])\n  Downloading jedi-0.20.2-py2.py3-none-any.whl.metadata (24 kB)\nCollecting matplotlib-inline>=0.1.6 (from ipython>=7.8.0->black[jupyter])\n  Downloading matplotlib_inline-0.2.2-py3-none-any.whl.metadata (2.4 kB)\nCollecting pexpect>4.6 (from ipython>=7.8.0->black[jupyter])\n  Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)\nCollecting prompt_toolkit<3.1.0,>=3.0.41 (from ipython>=7.8.0->black[jupyter])\n  Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)\nCollecting psutil>=7 (from ipython>=7.8.0->black[jupyter])\n  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)\nCollecting pygments>=2.14.0 (from ipython>=7.8.0->black[jupyter])\n  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)\nCollecting stack_data>=0.6.0 (from ipython>=7.8.0->black[jupyter])\n  Downloading stack_data-0.6.3-py3-none-any.whl.metadata (18 kB)\nCollecting traitlets>=5.13.0 (from ipython>=7.8.0->black[jupyter])\n  Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)\nCollecting parso<0.9.0,>=0.8.7 (from jedi>=0.18.2->ipython>=7.8.0->black[jupyter])\n  Downloading parso-0.8.8-py2.py3-none-any.whl.metadata (8.4 kB)\nCollecting ptyprocess>=0.5 (from pexpect>4.6->ipython>=7.8.0->black[jupyter])\n  Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)\nCollecting wcwidth>=0.1.4 (from prompt_toolkit<3.1.0,>=3.0.41->ipython>=7.8.0->black[jupyter])\n  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)\nCollecting executing>=1.2.0 (from stack_data>=0.6.0->ipython>=7.8.0->black[jupyter])\n  Downloading executing-2.3.0-py3-none-any.whl.metadata (9.1 kB)\nCollecting asttokens>=2.1.0 (from stack_data>=0.6.0->ipython>=7.8.0->black[jupyter])\n  Downloading asttokens-3.0.2-py3-none-any.whl.metadata (5.7 kB)\nCollecting pure-eval (from stack_data>=0.6.0->ipython>=7.8.0->black[jupyter])\n  Downloading pure_eval-0.2.4-py3-none-any.whl.metadata (6.4 kB)\nDownloading ipython-9.19.1-py3-none-any.whl (649 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 649.9/649.9 kB 25.0 MB/s eta 0:00:00\nDownloading tokenize_rt-6.2.0-py2.py3-none-any.whl (6.0 kB)\nDownloading ipython_pygments_lexers-1.2.0-py3-none-any.whl (8.7 kB)\nDownloading jedi-0.20.2-py2.py3-none-any.whl (4.9 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 4.9/4.9 MB 113.6 MB/s eta 0:00:00\nDownloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)\nDownloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)\nDownloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)\nDownloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)\nDownloading pygments-2.21.1-py3-none-any.whl (1.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.3/1.3 MB 169.0 MB/s eta 0:00:00\nDownloading stack_data-0.6.3-py3-none-any.whl (24 kB)\nDownloading traitlets-5.16.1-py3-none-any.whl (86 kB)\nDownloading asttokens-3.0.2-py3-none-any.whl (28 kB)\nDownloading executing-2.3.0-py3-none-any.whl (29 kB)\nDownloading parso-0.8.8-py2.py3-none-any.whl (107 kB)\nDownloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)\nDownloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 827.3/827.3 kB 168.7 MB/s eta 0:00:00\nDownloading pure_eval-0.2.4-py3-none-any.whl (11 kB)\nInstalling collected packages: pure-eval, ptyprocess, wcwidth, traitlets, tokenize-rt, pygments, psutil, pexpect, parso, executing, asttokens, stack_data, prompt_toolkit, matplotlib-inline, jedi, ipython-pygments-lexers, ipython\nSuccessfully installed asttokens-3.0.2 executing-2.3.0 ipython-9.19.1 ipython-pygments-lexers-1.2.0 jedi-0.20.2 matplotlib-inline-0.2.2 parso-0.8.8 pexpect-4.9.0 prompt_toolkit-3.0.53 psutil-7.2.2 ptyprocess-0.7.0 pure-eval-0.2.4 pygments-2.21.1 stack_data-0.6.3 tokenize-rt-6.2.0 traitlets-5.16.1 wcwidth-0.9.6"
+  },
+  {
+   "line": 54,
+   "kind": "shell",
+   "code": "black {source_file_or_directory}",
+   "status": "skipped",
+   "category": "needs user-specific value",
+   "output": ""
+  },
+  {
+   "line": 60,
+   "kind": "shell",
+   "code": "python -m black {source_file_or_directory}",
+   "status": "skipped",
+   "category": "needs user-specific value",
+   "output": ""
+  }
+ ],
+ "static": []
+}

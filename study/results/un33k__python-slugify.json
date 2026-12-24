@@ -1,0 +1,65 @@
+{
+ "repo": "un33k/python-slugify",
+ "commit": "1993bc32d58d5ef1d4dcd3aaf740369c9671cdb2",
+ "readme": "README.md",
+ "verdict": "pass",
+ "steps": [
+  {
+   "line": 18,
+   "kind": "shell",
+   "code": "python -m pip install --upgrade python-slugify",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting python-slugify\n  Downloading python_slugify-9.2.1-py3-none-any.whl.metadata (13 kB)\nCollecting text-unidecode>=1.3 (from python-slugify)\n  Downloading text_unidecode-1.3-py2.py3-none-any.whl.metadata (2.4 kB)\nDownloading python_slugify-9.2.1-py3-none-any.whl (17 kB)\nDownloading text_unidecode-1.3-py2.py3-none-any.whl (78 kB)\nInstalling collected packages: text-unidecode, python-slugify\nSuccessfully installed python-slugify-9.2.1 text-unidecode-1.3"
+  },
+  {
+   "line": 22,
+   "kind": "python",
+   "code": "from slugify import slugify\n\n# Use the modern algorithm for the latest rules.\nassert slugify(\"C'est d\u00e9j\u00e0 l'\u00e9t\u00e9.\", algorithm='modern') == 'c-est-deja-l-ete'\nassert slugify('\u5f71\u5e2b\u55ce', backend='text-unidecode', algorithm='modern') == 'ying-shi-ma'\nassert slugify('\u5f71\u5e2b\u55ce', allow_unicode=True, algorithm='modern') == '\u5f71\u5e2b\u55ce'\n\n# Calling slugify() without algorithm uses the legacy pipeline (the old default),\n# kept unchanged for backward compatibility.\nassert slugify(\"C'est d\u00e9j\u00e0 l'\u00e9t\u00e9.\") == 'c-est-deja-l-ete'",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 35,
+   "kind": "shell",
+   "code": "slugify \"Hello, world!\"",
+   "status": "passed",
+   "category": "",
+   "output": "hello-world"
+  },
+  {
+   "line": 37,
+   "kind": "shell",
+   "code": "printf 'Caf\u00e9' | python -m slugify --stdin",
+   "status": "passed",
+   "category": "",
+   "output": "cafe"
+  },
+  {
+   "line": 39,
+   "kind": "shell",
+   "code": "slugify --regex-pattern '[^-a-z0-9_]+' '___This is a test___'",
+   "status": "passed",
+   "category": "",
+   "output": "___this-is-a-test___"
+  },
+  {
+   "line": 64,
+   "kind": "shell",
+   "code": "python -m pip install 'python-slugify[unidecode]'",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: python-slugify[unidecode] in /tmp/home/.local/lib/python3.12/site-packages (9.2.1)\nRequirement already satisfied: text-unidecode>=1.3 in /tmp/home/.local/lib/python3.12/site-packages (from python-slugify[unidecode]) (1.3)\nCollecting Unidecode>=1.1.1 (from python-slugify[unidecode])\n  Downloading Unidecode-1.4.0-py3-none-any.whl.metadata (13 kB)\nDownloading Unidecode-1.4.0-py3-none-any.whl (235 kB)\nInstalling collected packages: Unidecode\nSuccessfully installed Unidecode-1.4.0"
+  },
+  {
+   "line": 65,
+   "kind": "shell",
+   "code": "python -m pip install 'python-slugify[anyascii]'",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: python-slugify[anyascii] in /tmp/home/.local/lib/python3.12/site-packages (9.2.1)\nRequirement already satisfied: text-unidecode>=1.3 in /tmp/home/.local/lib/python3.12/site-packages (from python-slugify[anyascii]) (1.3)\nCollecting anyascii>=0.3.2 (from python-slugify[anyascii])\n  Downloading anyascii-0.3.3-py3-none-any.whl.metadata (1.6 kB)\nDownloading anyascii-0.3.3-py3-none-any.whl (345 kB)\nInstalling collected packages: anyascii\nSuccessfully installed anyascii-0.3.3"
+  }
+ ],
+ "static": []
+}

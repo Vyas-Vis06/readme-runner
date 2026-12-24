@@ -1,0 +1,25 @@
+{
+ "repo": "pydantic/pydantic",
+ "commit": "836193d58ead4c01554beb88d287f39b289841b8",
+ "readme": "README.md",
+ "verdict": "pass",
+ "steps": [
+  {
+   "line": 37,
+   "kind": "shell",
+   "code": "pip install -U pydantic",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting pydantic\n  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\nCollecting annotated-types>=0.6.0 (from pydantic)\n  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)\nCollecting pydantic-core==2.50.5 (from pydantic)\n  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)\nCollecting typing-extensions>=4.16.0 (from pydantic)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting typing-inspection>=0.4.4 (from pydantic)\n  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)\nDownloading pydantic-2.14.4-py3-none-any.whl (494 kB)\nDownloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.3/2.3 MB 71.8 MB/s eta 0:00:00\nDownloading annotated_types-0.8.0-py3-none-any.whl (13 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nInstalling collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic\nSuccessfully installed annotated-types-0.8.0 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5"
+  },
+  {
+   "line": 44,
+   "kind": "python",
+   "code": "from datetime import datetime\nfrom pydantic import BaseModel\n\nclass User(BaseModel):\n    id: int\n    name: str = 'John Doe'\n    signup_ts: datetime | None = None\n    friends: list[int] = []\n\nexternal_data = {'id': '123', 'signup_ts': '2017-06-01 12:22', 'friends': [1, '2', b'3']}\nuser = User(**external_data)\nprint(user)\n#> User id=123 name='John Doe' signup_ts=datetime.datetime(2017, 6, 1, 12, 22) friends=[1, 2, 3]\nprint(user.id)\n#> 123",
+   "status": "passed",
+   "category": "",
+   "output": "id=123 name='John Doe' signup_ts=datetime.datetime(2017, 6, 1, 12, 22) friends=[1, 2, 3]\n123"
+  }
+ ],
+ "static": []
+}

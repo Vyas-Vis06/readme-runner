@@ -1,0 +1,33 @@
+{
+ "repo": "mahmoud/boltons",
+ "commit": "d31d821d56c8f7756af9c30a864077f2e5855321",
+ "readme": "README.md",
+ "verdict": "pass",
+ "steps": [
+  {
+   "line": 57,
+   "kind": "shell",
+   "code": "pip install boltons",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting boltons\n  Downloading boltons-26.2.0-py3-none-any.whl.metadata (7.0 kB)\nDownloading boltons-26.2.0-py3-none-any.whl (199 kB)\nInstalling collected packages: boltons\nSuccessfully installed boltons-26.2.0"
+  },
+  {
+   "line": 62,
+   "kind": "shell",
+   "code": "sudo port install py-boltons",
+   "status": "skipped",
+   "category": "needs root",
+   "output": ""
+  },
+  {
+   "line": 69,
+   "kind": "python",
+   "code": "from boltons.cacheutils import LRU\nmy_cache = LRU()",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

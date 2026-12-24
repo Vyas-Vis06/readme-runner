@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e .
+      - run: python -m unittest discover -s tests -v
+
+  # The real check: every labelled project runs in Docker and must match its label.
+  dataset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: |
+          set -o pipefail
+          python dataset/evaluate.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Use the action the way another repository would, on a good and a broken README.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./
+        with:
+          path: dataset/ok-install
+      - id: broken
+        continue-on-error: true
+        uses: ./
+        with:
+          path: dataset/missing-file
+      - name: The broken README must have failed the step
+        env:
+          OUTCOME: ${{ steps.broken.outcome }}
+        run: test "$OUTCOME" = failure
+      - name: Check this project's own README
+        uses: ./

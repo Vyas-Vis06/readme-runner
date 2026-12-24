@@ -1,0 +1,57 @@
+{
+ "repo": "kennethreitz/records",
+ "commit": "ea4273695cee6da42edf1cb294d1f2a4505470fc",
+ "readme": "README.md",
+ "verdict": "blocked",
+ "steps": [
+  {
+   "line": 23,
+   "kind": "python",
+   "code": "import records\n\ndb = records.Database('postgres://...')\nrows = db.query('select * from active_users')    # or db.query_file('sqls/active-users.sql')",
+   "status": "failed",
+   "category": "no-install-step",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 23, in <module>\n  File \"/tmp/repo/records.py\", line 9, in <module>\n    import tablib\nModuleNotFoundError: No module named 'tablib'"
+  },
+  {
+   "line": 32,
+   "kind": "python",
+   "code": "rows[0]",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 39,
+   "kind": "python",
+   "code": "for r in rows:\n    print(r.name, r.user_email)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 52,
+   "kind": "python",
+   "code": "rows.all()",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 59,
+   "kind": "python",
+   "code": "rows.first()",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 148,
+   "kind": "shell",
+   "code": "pipenv install records[pandas]",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}
