@@ -18,7 +18,7 @@
    "code": "from loguru import logger\n\nlogger.debug(\"That's it, beautiful and simple logging!\")",
    "status": "passed",
    "category": "",
-   "output": "2026-12-24 19:04:12.599 +00:00 | DEBUG    | __main__:<module>:71 - That's it, beautiful and simple logging!"
+   "output": "2026-12-24 19:11:38.832 +00:00 | DEBUG    | __main__:<module>:71 - That's it, beautiful and simple logging!"
   },
   {
    "line": 115,
@@ -34,7 +34,7 @@
    "code": "version, feature = 3.14, \"t-strings\"\nlogger.debug(t\"If you're using Python {version:f}, prefer {feature} of course!\")",
    "status": "failed",
    "category": "syntax",
-   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"README\", line 122\n    logger.debug(t\"If you're using Python {version:f}, prefer {feature} of course!\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax"
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"README\", line 122\n    logger.debug(t\"If you're using Python {version:f}, prefer {feature} of course!\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax"
   }
  ],
  "static": []

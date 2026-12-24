@@ -2,7 +2,7 @@
  "repo": "theskumar/python-dotenv",
  "commit": "4fbc6ff07215367ece731006855e732d1405992c",
  "readme": "README.md",
- "verdict": "defect",
+ "verdict": "pass",
  "steps": [
   {
    "line": 25,
@@ -72,16 +72,16 @@
    "line": 126,
    "kind": "python",
    "code": "%load_ext dotenv\n%dotenv",
-   "status": "failed",
-   "category": "syntax",
-   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"README\", line 126\n    %load_ext dotenv\n    ^\nSyntaxError: invalid syntax"
+   "status": "skipped",
+   "category": "needs a notebook",
+   "output": ""
   },
   {
    "line": 133,
    "kind": "python",
    "code": "%dotenv relative/or/absolute/path/to/.env\n%dotenv ~/path/to/.env",
    "status": "skipped",
-   "category": "needs user-specific value",
+   "category": "needs a notebook",
    "output": ""
   }
  ],

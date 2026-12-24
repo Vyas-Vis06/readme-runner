@@ -2,31 +2,31 @@
  "repo": "python-poetry/tomlkit",
  "commit": "3cbff92ce475dbf130bfd15ca4bb5609fac9d70d",
  "readme": "README.md",
- "verdict": "defect",
+ "verdict": "pass",
  "steps": [
   {
    "line": 44,
    "kind": "shell",
    "code": "uv add tomlkit",
-   "status": "failed",
-   "category": "missing-command",
-   "output": "/tmp/rr/driver.sh: line 63: uv: command not found"
+   "status": "skipped",
+   "category": "needs uv",
+   "output": ""
   },
   {
    "line": 50,
    "kind": "shell",
    "code": "uv pip install tomlkit",
-   "status": "not run",
-   "category": "",
+   "status": "skipped",
+   "category": "needs uv",
    "output": ""
   },
   {
    "line": 56,
    "kind": "shell",
    "code": "pip install tomlkit",
-   "status": "not run",
+   "status": "passed",
    "category": "",
-   "output": ""
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting tomlkit\n  Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)\nDownloading tomlkit-0.15.3-py3-none-any.whl (55 kB)\nInstalling collected packages: tomlkit\nSuccessfully installed tomlkit-0.15.3"
   }
  ],
  "static": []

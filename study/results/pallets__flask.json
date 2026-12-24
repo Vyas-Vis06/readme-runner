@@ -2,15 +2,15 @@
  "repo": "pallets/flask",
  "commit": "49943b5a94413a530761350f04e896f76e8d620e",
  "readme": "README.md",
- "verdict": "defect",
+ "verdict": "blocked",
  "steps": [
   {
    "line": 24,
    "kind": "python",
    "code": "# save this as app.py\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef hello():\n    return \"Hello, World!\"",
    "status": "failed",
-   "category": "missing-dependency",
-   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 24, in <module>\nModuleNotFoundError: No module named 'flask'"
+   "category": "no-install-step",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 24, in <module>\nModuleNotFoundError: No module named 'flask'"
   },
   {
    "line": 34,

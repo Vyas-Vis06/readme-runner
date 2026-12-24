@@ -2,23 +2,23 @@
  "repo": "tiangolo/sqlmodel",
  "commit": "6fdfe76eaa1b10e796f6f02dd9ed66bf53da6826",
  "readme": "README.md",
- "verdict": "defect",
+ "verdict": "blocked",
  "steps": [
   {
    "line": 71,
    "kind": "shell",
    "code": "uv add sqlmodel",
-   "status": "failed",
-   "category": "missing-command",
-   "output": "/tmp/rr/driver.sh: line 63: uv: command not found"
+   "status": "skipped",
+   "category": "needs uv",
+   "output": ""
   },
   {
    "line": 107,
    "kind": "python",
    "code": "from sqlmodel import Field, SQLModel\n\n\nclass Hero(SQLModel, table=True):\n    id: int | None = Field(default=None, primary_key=True)\n    name: str\n    secret_name: str\n    age: int | None = None",
-   "status": "not run",
-   "category": "",
-   "output": ""
+   "status": "failed",
+   "category": "no-install-step",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 107, in <module>\n  File \"/tmp/repo/sqlmodel/__init__.py\", line 4, in <module>\n    from pydantic import Discriminator as Discriminator\nModuleNotFoundError: No module named 'pydantic'"
   },
   {
    "line": 126,

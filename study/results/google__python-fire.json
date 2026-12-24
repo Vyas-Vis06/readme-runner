@@ -5,20 +5,28 @@
  "verdict": "defect",
  "steps": [
   {
+   "line": 20,
+   "kind": "shell",
+   "code": "pip install fire",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting fire\n  Downloading fire-0.7.1-py3-none-any.whl.metadata (5.8 kB)\nCollecting termcolor (from fire)\n  Downloading termcolor-3.4.0-py3-none-any.whl.metadata (8.1 kB)\nDownloading fire-0.7.1-py3-none-any.whl (115 kB)\nDownloading termcolor-3.4.0-py3-none-any.whl (11 kB)\nInstalling collected packages: termcolor, fire\nSuccessfully installed fire-0.7.1 termcolor-3.4.0"
+  },
+  {
    "line": 36,
    "kind": "python",
    "code": "import fire\n\ndef hello(name=\"World\"):\n  return \"Hello %s!\" % name\n\nif __name__ == '__main__':\n  fire.Fire(hello)",
-   "status": "failed",
-   "category": "missing-dependency",
-   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 36, in <module>\n  File \"/tmp/repo/fire/__init__.py\", line 17, in <module>\n    from fire.core import Fire\n  File \"/tmp/repo/fire/core.py\", line 63, in <module>\n    from fire import formatting\n  File \"/tmp/repo/fire/formatting.py\", line 18, in <module>\n    import termcolor\nModuleNotFoundError: No module named 'termcolor'"
+   "status": "passed",
+   "category": "",
+   "output": "Hello World!"
   },
   {
    "line": 48,
    "kind": "shell",
-   "code": "python hello.py  # Hello World!\npython hello.py --name=David  # Hello David!\npython hello.py --help  # Shows usage information.",
-   "status": "not run",
-   "category": "",
-   "output": ""
+   "code": "python hello.py  # Hello World!",
+   "status": "failed",
+   "category": "missing-file",
+   "output": "python: can't open file '/tmp/repo/hello.py': [Errno 2] No such file or directory"
   },
   {
    "line": 56,
