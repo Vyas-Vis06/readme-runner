@@ -15,7 +15,7 @@ Last lines of its output:
   | usage: convert.py [-h] [--log-level LOG_LEVEL] km
   | convert.py: error: unrecognized arguments: --verbose
 
-Verdict: defect
+Verdict: defect (linux container, python:3.12)
 ```
 
 ## Why
@@ -115,7 +115,8 @@ jobs:
 | --- | --- |
 | `main` | finished, tested version |
 | `dev` | where finished features are combined and tested first |
-| `feat/...` | one branch per feature: `parser`, `classifier`, `runner`, `dataset`, `ci`, `study`, and `docs` |
+| `feat/...` | one branch per piece of work: `parser`, `classifier`, `runner`, `dataset`, `ci`, `study`, `docs`, `platform` |
+| `study-results` | written automatically by the study workflow |
 
 Commit messages start with their type: `feat:`, `fix:`, `docs:`, `ci:`, `chore:`.
 

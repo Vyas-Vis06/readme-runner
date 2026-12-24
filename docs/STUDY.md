@@ -12,9 +12,12 @@ where the tool itself goes wrong.
 - **Review:** each reported failure was compared with the README text around it. This review was done by an
   AI assistant (Claude) and has not yet been confirmed by a person.
 
-The study was run three times. The first run reported 21 defects, and about half were false alarms caused by the
-tool. The tool was then corrected (see the last section) and run again on the **same** projects. The numbers
-below are therefore optimistic. A fair estimate of accuracy needs a new sample.
+The study was run three times. Of the 21 defects reported by the first run, only 2 pointed at a real problem in the
+README (python-colorlog and sqlite-utils). In 8 cases the README had no install command that could run, and the
+other 11 were false alarms of the tool. The tool was then corrected (see the last section) and run again on the
+**same** projects. The thefuck and python-fire findings below only appeared after these corrections, because an
+earlier false alarm had stopped the run. The numbers below are therefore optimistic. A fair estimate of accuracy
+needs a new sample.
 
 ## RQ1: How often do README steps fail as written?
 

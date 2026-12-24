@@ -41,6 +41,7 @@ class Result:
     # pass, defect, unstable, timeout, blocked (needs credentials, input or an install step), nothing run
     verdict: str
     steps: list[Step]
+    platform: str = ""  # where the steps ran, because a result only holds for that
 
     @property
     def failure(self) -> Step | None:
@@ -207,4 +208,6 @@ def check(repo: Path, readme: Path, image: str, timeout: int, repeat: int) -> Re
     blocks = extract(readme.read_text(encoding="utf-8", errors="replace"))
     if all(block.skip for block in blocks):
         return Result("nothing run", parse_output("", "", blocks))
-    return judge(lambda: run_in_docker(repo, blocks, image, timeout), repeat)
+    result = judge(lambda: run_in_docker(repo, blocks, image, timeout), repeat)
+    result.platform = f"linux container, {image}"
+    return result

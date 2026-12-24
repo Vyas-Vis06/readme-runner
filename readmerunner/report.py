@@ -25,12 +25,12 @@ def as_text(result: Result, readme: str) -> str:
         skipped = sum(s.status == "skipped" and s.line < failure.line for s in result.steps)
         if skipped:
             lines.append(f"Note: {skipped} earlier step(s) were skipped, which may be why this one failed.")
-    lines += ["", f"Verdict: {result.verdict}"]
+    lines += ["", f"Verdict: {result.verdict}" + (f" ({result.platform})" if result.platform else "")]
     return "\n".join(lines)
 
 
 def as_json(result: Result, readme: str) -> str:
-    return json.dumps({"readme": readme, "verdict": result.verdict, "steps": [asdict(s) for s in result.steps]}, indent=2)
+    return json.dumps({"readme": readme, **asdict(result)}, indent=2)
 
 
 def as_annotation(result: Result, readme: str) -> str:

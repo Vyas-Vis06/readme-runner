@@ -4,6 +4,7 @@ The driver tests run driver.sh with the local bash, on the harmless blocks below
 """
 
 import io
+import json
 import shutil
 import subprocess
 import sys
@@ -13,7 +14,7 @@ import unittest
 from pathlib import Path
 
 from readmerunner.parser import Block
-from readmerunner.report import as_annotation, as_text
+from readmerunner.report import as_annotation, as_json, as_text
 from readmerunner.runner import Result, Step, _pack, judge, parse_output, payload
 
 GIT_BASH = Path("C:/Program Files/Git/bin/bash.exe")  # plain "bash" on Windows may be WSL
@@ -112,8 +113,10 @@ class PackTest(unittest.TestCase):
 class ReportTest(unittest.TestCase):
     def test_failure_output(self):
         step = Step(7, "shell", "tool", "failed", "missing-command", "100%\ntool: command not found")
-        result = Result("defect", [step])
+        result = Result("defect", [step], "linux container, python:3.12")
         self.assertIn("FAIL README.md:7  tool  [missing-command]", as_text(result, "README.md"))
+        self.assertIn("Verdict: defect (linux container, python:3.12)", as_text(result, "README.md"))
+        self.assertEqual(json.loads(as_json(result, "README.md"))["platform"], "linux container, python:3.12")
         note = as_annotation(result, "README.md")
         self.assertTrue(note.startswith("::error file=README.md,line=7,"))
         self.assertIn("100%25%0A", note)
