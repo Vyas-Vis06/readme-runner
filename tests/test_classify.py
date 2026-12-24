@@ -1,6 +1,6 @@
 import unittest
 
-from readmerunner.classify import classify
+from readmerunner.classify import classify, lacks_install_step
 
 # Real error messages, one or more per category.
 SAMPLES = {
@@ -23,6 +23,11 @@ class ClassifyTest(unittest.TestCase):
     def test_samples(self):
         for category, output in SAMPLES.items():
             self.assertEqual(classify(output), category, output)
+
+    def test_missing_install_step(self):
+        self.assertTrue(lacks_install_step("missing-command", ["tool run"]))
+        self.assertFalse(lacks_install_step("missing-command", ["pip install tool", "tool run"]))
+        self.assertFalse(lacks_install_step("missing-file", ["tool run"]))
 
 
 if __name__ == "__main__":

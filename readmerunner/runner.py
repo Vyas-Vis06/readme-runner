@@ -10,7 +10,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from .classify import NOT_A_DEFECT, classify
+from .classify import NOT_A_DEFECT, classify, lacks_install_step
 from .parser import Block, extract
 
 HERE = Path(__file__).parent
@@ -38,7 +38,7 @@ class Step:
 
 @dataclass
 class Result:
-    # pass, defect, unstable, timeout, blocked (needs credentials or input), nothing run
+    # pass, defect, unstable, timeout, blocked (needs credentials, input or an install step), nothing run
     verdict: str
     steps: list[Step]
 
@@ -93,6 +93,8 @@ def parse_output(text: str, nonce: str, blocks: list[Block], timed_out: bool = F
     for step in steps:
         if step.status == "failed":
             step.category = classify(step.output)
+            if lacks_install_step(step.category, [s.code for s in steps if s.kind == "shell" and s.status != "skipped"]):
+                step.category = "no-install-step"
             # Point at the exact line inside a longer Python block.
             inside = re.findall(r'File "README", line (\d+)', step.output)
             if inside:
