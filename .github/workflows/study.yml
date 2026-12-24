@@ -1,0 +1,61 @@
+name: Study
+
+# Runs on demand, or when the project list changes on the study branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/study]
+    paths: [study/repos.txt, study/run_study.py]
+
+permissions:
+  contents: read
+
+jobs:
+  # Executes third-party README commands, so this job gets no write access.
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: docker pull --quiet python:3.12
+      - run: python study/run_study.py run results ${{ matrix.shard }} 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.shard }}
+          path: results
+
+  # Only handles the JSON files, and stores them on the study-results branch.
+  publish:
+    needs: run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: rm -rf study/results
+      - uses: actions/download-artifact@v4
+        with:
+          path: study/results
+          merge-multiple: true
+      - run: python study/run_study.py summary study/results | tee study/results/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b study-results
+          git add study/results
+          git commit -m "chore(study): results of run $GITHUB_RUN_ID"
+          git push --force origin study-results
