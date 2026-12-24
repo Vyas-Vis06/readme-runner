@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readme-runner"
+version = "0.1.0"
+description = "Run README install and usage steps exactly as written, in an isolated container, and report the ones that fail."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["markdown-it-py>=3"]
+
+[project.scripts]
+readmerunner = "readmerunner.cli:main"
+
+[tool.setuptools]
+packages = ["readmerunner"]
+
+[tool.setuptools.package-data]
+readmerunner = ["driver.sh"]
