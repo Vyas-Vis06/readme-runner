@@ -77,6 +77,10 @@ class ExtractTest(unittest.TestCase):
         self.assertEqual(clone[3], "cd tool")
         self.assertEqual(clone[1], "  --depth 1")
 
+    def test_heredoc_typed_at_a_prompt_is_kept(self):
+        block = extract("## Usage\n```console\n$ cat <<END\n> body\n> END\nbody\n$ ls\n```\n")[0]
+        self.assertEqual(block.code, "cat <<END\nbody\nEND\n\nls")
+
     def test_python_prompts_are_stripped(self):
         self.assertEqual(self.blocks[4].code, "import tool\ntool.run()\n")
 

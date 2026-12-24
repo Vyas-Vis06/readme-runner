@@ -1,0 +1,13 @@
+{
+  "ok-install": {"verdict": "pass"},
+  "ok-shell-state": {"verdict": "pass"},
+  "ok-skipped-steps": {"verdict": "pass"},
+  "missing-dependency": {"verdict": "defect", "line": 8, "category": "missing-dependency"},
+  "renamed-package": {"verdict": "defect", "line": 6, "category": "missing-dependency"},
+  "missing-file": {"verdict": "defect", "line": 7, "category": "missing-file"},
+  "outdated-option": {"verdict": "defect", "line": 7, "category": "outdated-option"},
+  "outdated-argument": {"verdict": "defect", "line": 9, "category": "outdated-interface"},
+  "renamed-function": {"verdict": "defect", "line": 6, "category": "outdated-interface"},
+  "missing-command": {"verdict": "defect", "line": 12, "category": "missing-command"},
+  "incomplete-example": {"verdict": "defect", "line": 12, "category": "incomplete-example"}
+}

@@ -24,10 +24,11 @@ def static_findings(repo: Path, markdown: str) -> list[tuple[int, str]]:
         if block.skip:
             continue
         for number, text in enumerate(block.code.splitlines(), block.line):
-            if block.kind == "shell" and not CREATES_FILE.search(text):
-                for reference in FILE_TOKEN.findall(text):
-                    if Path(reference).name not in names:
-                        findings.append((number, reference))
+            for reference in FILE_TOKEN.findall(text) if block.kind == "shell" else ():
+                if CREATES_FILE.search(text):
+                    names.add(Path(reference).name)  # the README creates it itself
+                elif Path(reference).name not in names:
+                    findings.append((number, reference))
             imported = FROM_IMPORT.match(text) if block.kind == "python" else None
             if imported:
                 package = imported[1].split(".")[0]
