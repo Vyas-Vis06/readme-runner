@@ -1,0 +1,25 @@
+{
+ "repo": "python-attrs/attrs",
+ "commit": "bc28ba9b990378ae74de9243aba5adcad562f9f7",
+ "readme": "README.md",
+ "verdict": "blocked",
+ "steps": [
+  {
+   "line": 66,
+   "kind": "python",
+   "code": "from attrs import asdict, define, make_class, Factory\n\n@define\nclass SomeClass:\n    a_number: int = 42\n    list_of_numbers: list[int] = Factory(list)\n\n    def hard_math(self, another_number):\n        return self.a_number + sum(self.list_of_numbers) * another_number\n\n\nsc = SomeClass(1, [1, 2, 3])\nsc\n\n\nsc.hard_math(3)\n\nsc == SomeClass(1, [1, 2, 3])\n\nsc != SomeClass(2, [3, 2, 1])\n\n\nasdict(sc)\n\n\nSomeClass()\n\n\nC = make_class(\"C\", [\"a\", \"b\"])\nC(\"foo\", \"bar\")",
+   "status": "failed",
+   "category": "no-install-step",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 66, in <module>\nModuleNotFoundError: No module named 'attrs'"
+  },
+  {
+   "line": 124,
+   "kind": "python",
+   "code": "from attrs import define, field\n\n\n@define\nclass SomeClass:\n    a_number = field(default=42)\n    list_of_numbers = field(factory=list)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

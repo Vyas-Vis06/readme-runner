@@ -1,0 +1,105 @@
+{
+ "repo": "fastapi/typer",
+ "commit": "22c3b597b15ea3d154108adaff709ac3de299fcb",
+ "readme": "README.md",
+ "verdict": "blocked",
+ "steps": [
+  {
+   "line": 52,
+   "kind": "shell",
+   "code": "uv add typer",
+   "status": "skipped",
+   "category": "needs uv",
+   "output": ""
+  },
+  {
+   "line": 69,
+   "kind": "python",
+   "code": "def main(name: str):\n    print(f\"Hello {name}\")",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 83,
+   "kind": "shell",
+   "code": "typer main.py run",
+   "status": "failed",
+   "category": "no-install-step",
+   "output": "/tmp/rr/driver.sh: line 63: typer: command not found"
+  },
+  {
+   "line": 126,
+   "kind": "python",
+   "code": "import typer\n\n\ndef main(name: str):\n    print(f\"Hello {name}\")\n\n\nif __name__ == \"__main__\":\n    typer.run(main)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 142,
+   "kind": "shell",
+   "code": "uv run python main.py\n\n\n\n\n\n\n\n\n\n\nuv run python main.py --help\n\n\n\n\n\n\n\n\n\n\n\nuv run python main.py Camila",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 190,
+   "kind": "python",
+   "code": "import typer\n\napp = typer.Typer()\n\n\n@app.command()\ndef hello(name: str):\n    print(f\"Hello {name}\")\n\n\n@app.command()\ndef goodbye(name: str, formal: bool = False):\n    if formal:\n        print(f\"Goodbye Ms. {name}. Have a good day.\")\n    else:\n        print(f\"Bye {name}!\")\n\n\nif __name__ == \"__main__\":\n    app()",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 226,
+   "kind": "shell",
+   "code": "uv run python main.py --help",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 259,
+   "kind": "shell",
+   "code": "uv run python main.py hello --help",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 278,
+   "kind": "shell",
+   "code": "uv run python main.py goodbye --help",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 301,
+   "kind": "shell",
+   "code": "uv run python main.py hello Camila\n\n\n\n\n\nuv run python main.py goodbye Camila\n\n\n\n\n\nuv run python main.py goodbye --formal Camila",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 337,
+   "kind": "python",
+   "code": "total: int",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 343,
+   "kind": "python",
+   "code": "force: bool",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

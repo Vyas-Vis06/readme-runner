@@ -1,0 +1,57 @@
+{
+ "repo": "Textualize/rich",
+ "commit": "7d1483398facc2a90e7dd247cf5a355980fb2d97",
+ "readme": "README.md",
+ "verdict": "pass",
+ "steps": [
+  {
+   "line": 51,
+   "kind": "shell",
+   "code": "python -m pip install rich",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting rich\n  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)\nCollecting markdown-it-py>=2.2.0 (from rich)\n  Downloading markdown_it_py-4.4.0-py3-none-any.whl.metadata (8.1 kB)\nCollecting pygments<3.0.0,>=2.13.0 (from rich)\n  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)\nCollecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich)\n  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)\nDownloading rich-15.0.0-py3-none-any.whl (310 kB)\nDownloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)\nDownloading pygments-2.21.1-py3-none-any.whl (1.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.3/1.3 MB 56.9 MB/s eta 0:00:00\nDownloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)\nInstalling collected packages: pygments, mdurl, markdown-it-py, rich\nSuccessfully installed markdown-it-py-4.4.0 mdurl-0.1.2 pygments-2.21.1 rich-15.0.0"
+  },
+  {
+   "line": 57,
+   "kind": "shell",
+   "code": "python -m rich",
+   "status": "passed",
+   "category": "",
+   "output": " VIII:                                         \n                              The Last                                          \n                              Jedi                                              \n               May 19, 1999   Star Wars          $115,000,000   $1,027,044,677  \n                              Ep. I: The                                        \n                              phantom                                           \n                              Menace                                            \n                                                                                \n    Syntax       1 def iter_last(values: Itera  {                               \n highlighting    2 \u2502   \"\"\"Iterate and generate  \u2502   'foo': [                    \n      &          3 \u2502   iter_values = iter(valu  \u2502   \u2502   3.1427,                 \n    pretty       4 \u2502   try:                     \u2502   \u2502   (                       \n   printing      5 \u2502   \u2502   previous_value = ne  \u2502   \u2502   \u2502   'Paul Atreides',    \n                 6 \u2502   except StopIteration:    \u2502   \u2502   \u2502   'Vladimir           \n                 7 \u2502   \u2502   return               Harkonnen',                     \n                 8 \u2502   for value in iter_value  \u2502   \u2502   \u2502   'Thufir Hawat'      \n                 9 \u2502   \u2502   yield False, previo  \u2502   \u2502   )                       \n                10 \u2502   \u2502   previous_value = va  \u2502   ],                          \n                11 \u2502   yield True, previous_va  \u2502   'atomic': (                 \n                                                \u2502   \u2502   False,                  \n                                                \u2502   \u2502   True,                   \n                                                \u2502   \u2502   None                    \n                                                \u2502   )                           \n                                                }                               \n                                                                                \n   Markdown   # Markdown                                   Markdown             \n                                                                                \n              Supports much of the *markdown*   Supports much of the markdown   \n              __syntax__!                       syntax!                         \n                                                                                \n              - Headers                          \u2022 Headers                      \n              - Basic formatting: **bold**,      \u2022 Basic formatting: bold,      \n              *italic*, `code`                     italic, code                 \n              - Block quotes                     \u2022 Block quotes                 \n              - Lists, and more...               \u2022 Lists, and more...           \n                                                                                \n                                                                                \n    +more!    Progress bars, columns, styled logging handler, tracebacks,       \n              etc...                                                            \n                                                                                \nrendered in 80.6ms (cold cache)\nrendered in 37.9ms (warm cache)\n\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 Help ensure Rich is maintained \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502                                                                              \u2502\n\u2502  Hope you enjoy using Rich!                                                  \u2502\n\u2502                                                                              \u2502\n\u2502  Consider sponsoring to ensure this project is maintained.                   \u2502\n\u2502                                                                              \u2502\n\u2502  https://github.com/sponsors/willmcgugan                                     \u2502\n\u2502                                                                              \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f"
+  },
+  {
+   "line": 88,
+   "kind": "python",
+   "code": "from rich.console import Console\n\nconsole = Console()",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 96,
+   "kind": "python",
+   "code": "console.print(\"Hello\", \"World!\")",
+   "status": "passed",
+   "category": "",
+   "output": "Hello World!"
+  },
+  {
+   "line": 104,
+   "kind": "python",
+   "code": "console.print(\"Hello\", \"World!\", style=\"bold red\")",
+   "status": "passed",
+   "category": "",
+   "output": "Hello World!"
+  },
+  {
+   "line": 114,
+   "kind": "python",
+   "code": "console.print(\"Where there is a [bold cyan]Will[/bold cyan] there [u]is[/u] a [i]way[/i].\")",
+   "status": "passed",
+   "category": "",
+   "output": "Where there is a Will there is a way."
+  }
+ ],
+ "static": []
+}

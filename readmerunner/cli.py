@@ -65,5 +65,5 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         args.json.write_text(as_json(result, args.readme), encoding="utf-8")
     if os.environ.get("GITHUB_ACTIONS") == "true" and result.failure:
-        print(as_annotation(result, args.readme))
+        print(as_annotation(result, readme.as_posix()))
     return EXIT_DEFECT if result.verdict == "defect" else EXIT_OK

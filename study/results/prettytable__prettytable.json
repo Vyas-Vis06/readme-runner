@@ -1,0 +1,297 @@
+{
+ "repo": "prettytable/prettytable",
+ "commit": "a2aae1c13d5656de947f4ee9b8c7a8200e532861",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 31,
+   "kind": "shell",
+   "code": "python3 -m pip install -U prettytable",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting prettytable\n  Downloading prettytable-3.19.0-py3-none-any.whl.metadata (37 kB)\nCollecting wcwidth>=0.3.5 (from prettytable)\n  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)\nDownloading prettytable-3.19.0-py3-none-any.whl (37 kB)\nDownloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 827.3/827.3 kB 37.4 MB/s eta 0:00:00\nInstalling collected packages: wcwidth, prettytable\nSuccessfully installed prettytable-3.19.0 wcwidth-0.9.6"
+  },
+  {
+   "line": 35,
+   "kind": "shell",
+   "code": "python3 -m pip install -U git+https://github.com/prettytable/prettytable",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting git+https://github.com/prettytable/prettytable\n  Cloning https://github.com/prettytable/prettytable to /tmp/pip-req-build-zu07nm_l\n  Running command git clone --filter=blob:none --quiet https://github.com/prettytable/prettytable /tmp/pip-req-build-zu07nm_l\n  Resolved https://github.com/prettytable/prettytable to commit a2aae1c13d5656de947f4ee9b8c7a8200e532861\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nRequirement already satisfied: wcwidth>=0.3.5 in /tmp/home/.local/lib/python3.12/site-packages (from prettytable==3.19.1.dev6) (0.9.6)\nBuilding wheels for collected packages: prettytable\n  Building wheel for prettytable (pyproject.toml): started\n  Building wheel for prettytable (pyproject.toml): finished with status 'done'\n  Created wheel for prettytable: filename=prettytable-3.19.1.dev6-py3-none-any.whl size=37569 sha256=de4aef0929e1e6650da01ec0d250d56fce98e6250e39eab6d4fe75396681a811\n  Stored in directory: /tmp/pip-ephem-wheel-cache-_t4xpchd/wheels/c7/08/9c/8c030d88b6ad90d21dfe5f04c7e7b6d57cc1e5a35331733bd4\nSuccessfully built prettytable\nInstalling collected packages: prettytable\n  Attempting uninstall: prettytable\n    Found existing installation: prettytable 3.19.0\n    Uninstalling prettytable-3.19.0:\n      Successfully uninstalled prettytable-3.19.0\nSuccessfully installed prettytable-3.19.1.dev6"
+  },
+  {
+   "line": 56,
+   "kind": "python",
+   "code": "from prettytable import PrettyTable\ntable = PrettyTable()",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 69,
+   "kind": "python",
+   "code": "table.field_names = [\"City name\", \"Area\", \"Population\", \"Annual Rainfall\"]\ntable.add_row([\"Adelaide\", 1295, 1158259, 600.5])\ntable.add_row([\"Brisbane\", 5905, 1857594, 1146.4])\ntable.add_row([\"Darwin\", 112, 120900, 1714.7])\ntable.add_row([\"Hobart\", 1357, 205556, 619.5])\ntable.add_row([\"Sydney\", 2058, 4336374, 1214.8])\ntable.add_row([\"Melbourne\", 1566, 3806092, 646.9])\ntable.add_row([\"Perth\", 5386, 1554769, 869.4])",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 84,
+   "kind": "python",
+   "code": "table.field_names = [\"City name\", \"Area\", \"Population\", \"Annual Rainfall\"]\ntable.add_rows(\n    [\n        [\"Adelaide\", 1295, 1158259, 600.5],\n        [\"Brisbane\", 5905, 1857594, 1146.4],\n        [\"Darwin\", 112, 120900, 1714.7],\n        [\"Hobart\", 1357, 205556, 619.5],\n        [\"Sydney\", 2058, 4336374, 1214.8],\n        [\"Melbourne\", 1566, 3806092, 646.9],\n        [\"Perth\", 5386, 1554769, 869.4],\n    ]\n)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 105,
+   "kind": "python",
+   "code": "table.add_column(\"City name\", [\"Adelaide\", \"Brisbane\", \"Darwin\", \"Hobart\", \"Sydney\", \"Melbourne\", \"Perth\"])\ntable.add_column(\"Area\", [1295, 5905, 112, 1357, 2058, 1566, 5386])\ntable.add_column(\"Population\", [1158259, 1857594, 120900, 205556, 4336374, 3806092, 1554769])\ntable.add_column(\"Annual Rainfall\",[600.5, 1146.4, 1714.7, 619.5, 1214.8, 646.9, 869.4])",
+   "status": "failed",
+   "category": "other",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 105, in <module>\n  File \"/tmp/home/.local/lib/python3.12/site-packages/prettytable/prettytable.py\", line 1945, in add_column\n    raise ValueError(msg)\nValueError: Column length 7 does not match number of rows 14"
+  },
+  {
+   "line": 124,
+   "kind": "python",
+   "code": "from prettytable import from_csv\nwith open(\"myfile.csv\") as fp:\n    mytable = from_csv(fp)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 136,
+   "kind": "python",
+   "code": "import sqlite3\nfrom prettytable import from_db_cursor\n\nconnection = sqlite3.connect(\"mydb.db\")\ncursor = connection.cursor()\ncursor.execute(\"SELECT field1, field2, field3 FROM my_table\")\nmytable = from_db_cursor(cursor)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 185,
+   "kind": "python",
+   "code": "print(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 194,
+   "kind": "python",
+   "code": "print(table.get_string())",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 204,
+   "kind": "python",
+   "code": "mystring = table.get_string()",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 217,
+   "kind": "python",
+   "code": "def my_cli_function(table_format: str = 'text'):\n  ...\n  print(table.get_formatted_string(table_format))",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 229,
+   "kind": "python",
+   "code": "paginated_string = table.paginate(page_length=10)\nprint(paginated_string)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 239,
+   "kind": "python",
+   "code": "paginated_string = table.paginate(page_length=20, line_break=\"\\n\\n---\\n\\n\", border=True)\nprint(paginated_string)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 254,
+   "kind": "python",
+   "code": "print(table.get_string(fields=[\"City name\", \"Population\"]))",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 279,
+   "kind": "python",
+   "code": "print(table.get_string(start=1, end=4))",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 304,
+   "kind": "python",
+   "code": "def filter_function(row: list[str]) -> bool:\n    return row[2] > 999999\n\nprint(table.get_string(row_filter=filter_function))",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 335,
+   "kind": "python",
+   "code": "table.align = \"r\"\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 361,
+   "kind": "python",
+   "code": "table.align[\"City name\"] = \"l\"\ntable.align[\"Area\"] = \"c\"\ntable.align[\"Population\"] = \"r\"\ntable.align[\"Annual Rainfall\"] = \"c\"\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 394,
+   "kind": "python",
+   "code": "print(table.get_string(sortby=\"Population\"))",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 420,
+   "kind": "python",
+   "code": "table.sortby = \"Population\"\nprint(table)\nprint(table)\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 431,
+   "kind": "python",
+   "code": "table.sortby = None",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 452,
+   "kind": "python",
+   "code": "table = PrettyTable()\ntable.field_names = [\"City name\", \"Area\", \"Population\", \"Annual Rainfall\"]\ntable.add_row([\"Adelaide\", 1295, 1158259, 600.5])\ntable.add_divider()\ntable.add_row([\"Brisbane\", 5905, 1857594, 1146.4], divider=True)\ntable.add_rows(\n    [[\"Darwin\", 112, 120900, 1714.7],\n     [\"Hobart\", 1357, 205556, 619.5]],\n    divider=True\n)\ntable.add_row([\"Melbourne\", 1566, 3806092, 646.9])\ntable.add_row([\"Perth\", 5386, 1554769, 869.4])\ntable.add_row([\"Sydney\", 2058, 4336374, 1214.8])",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 493,
+   "kind": "python",
+   "code": "table.title = \"Australian Cities\"",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 499,
+   "kind": "python",
+   "code": "table.title = \"Australian Cities\\nPopulation Data\"\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 535,
+   "kind": "python",
+   "code": "from prettytable import TableStyle\n\ntable.set_style(TableStyle.MARKDOWN)\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 626,
+   "kind": "python",
+   "code": "table.border = False\nprint(table)\nprint(table)\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 636,
+   "kind": "python",
+   "code": "table.border = True",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 647,
+   "kind": "python",
+   "code": "table = PrettyTable()\ntable.border = False\ntable.header = False\ntable.padding_width = 5\n\ntable = PrettyTable(border=False, header=False, padding_width=5)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 663,
+   "kind": "python",
+   "code": "print(table)\nprint(table.get_string(border=False))\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 677,
+   "kind": "python",
+   "code": "from prettytable import PrettyTable\nfrom typing import Any\nfrom termcolor import colored\n\ndef _colored(field: str, val: Any) -> str:\n    if isinstance(val, (int, float)):\n        if val >= 0:\n            return colored(f\"{val:.2f}\", \"green\")\n        return colored(f\"{val:.2f}\", \"red\")\n    elif isinstance(val, str):\n        return colored(val, \"blue\")\n    return f\"{val}\"\n\ntable = PrettyTable((\"Name\", \"Overtime\"))\ntable.custom_format = _colored\n\nfor row in [[\"John Doe\", 5.0], [\"Jane Smith\", -2.0]]:\n    table.add_row([row[0], row[1]])\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 714,
+   "kind": "python",
+   "code": "from prettytable.colortable import ColorTable, Themes\n\ntable = ColorTable(theme=Themes.OCEAN)\n\nprint(table)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 796,
+   "kind": "python",
+   "code": "table.format = True",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 813,
+   "kind": "python",
+   "code": "print(table.get_html_string(attributes={\"id\":\"my_table\", \"class\":\"red_table\"}))",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 843,
+   "kind": "python",
+   "code": "print(table.get_html_string(escape_header=False, escape_data=False))",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 857,
+   "kind": "python",
+   "code": "new_table = old_table[0:5]",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

@@ -81,6 +81,10 @@ class ExtractTest(unittest.TestCase):
         block = extract("## Usage\n```console\n$ cat <<END\n> body\n> END\nbody\n$ ls\n```\n")[0]
         self.assertEqual(block.code, "cat <<END\nbody\nEND\n\nls")
 
+    def test_install_command_inside_a_sentence(self):
+        text = "## Installation\n\nFirst line,\nrun `pip install tool` or see `tool`.\n\n## License\n\n`pip install no`\n"
+        self.assertEqual([(b.line, b.code) for b in extract(text)], [(4, "pip install tool")])
+
     def test_python_prompts_are_stripped(self):
         self.assertEqual(self.blocks[4].code, "import tool\ntool.run()\n")
 
@@ -101,12 +105,18 @@ class SkipRulesTest(unittest.TestCase):
             "tool /path/to/file": "needs user-specific value",
             "tool <input>": "needs user-specific value",
             "pip install docker": "",
+            "black {source_file}": "needs user-specific value",
+            "echo ${HOME} {a,b}": "",
+            "pkg install jq": "other platform",
+            "yay -S jq": "other platform",
         }
         for command, reason in cases.items():
             self.assertEqual(shell_skip_reason(command), reason, command)
 
     def test_python(self):
         self.assertEqual(python_skip_reason('html = "<div>"'), "")
+        self.assertEqual(python_skip_reason("%load_ext dotenv"), "needs a notebook")
+        self.assertEqual(python_skip_reason("a = 5 % 3"), "")
         self.assertTrue(python_skip_reason('Client(api_key="YOUR_API_KEY")'))
 
 

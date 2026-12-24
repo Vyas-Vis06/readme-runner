@@ -1,0 +1,8 @@
+{
+ "repo": "hynek/structlog",
+ "commit": "3403c4e52671e1945ba2cd354f5b69589c17ef38",
+ "readme": "README.md",
+ "verdict": "nothing run",
+ "steps": [],
+ "static": []
+}

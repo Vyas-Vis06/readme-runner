@@ -1,0 +1,70 @@
+{
+ "repo": "google/python-fire",
+ "commit": "716bbc23d7eca949fdb682172283c8d18f742cb6",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 20,
+   "kind": "shell",
+   "code": "pip install fire",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting fire\n  Downloading fire-0.7.1-py3-none-any.whl.metadata (5.8 kB)\nCollecting termcolor (from fire)\n  Downloading termcolor-3.4.0-py3-none-any.whl.metadata (8.1 kB)\nDownloading fire-0.7.1-py3-none-any.whl (115 kB)\nDownloading termcolor-3.4.0-py3-none-any.whl (11 kB)\nInstalling collected packages: termcolor, fire\nSuccessfully installed fire-0.7.1 termcolor-3.4.0"
+  },
+  {
+   "line": 36,
+   "kind": "python",
+   "code": "import fire\n\ndef hello(name=\"World\"):\n  return \"Hello %s!\" % name\n\nif __name__ == '__main__':\n  fire.Fire(hello)",
+   "status": "passed",
+   "category": "",
+   "output": "Hello World!"
+  },
+  {
+   "line": 48,
+   "kind": "shell",
+   "code": "python hello.py  # Hello World!",
+   "status": "failed",
+   "category": "missing-file",
+   "output": "python: can't open file '/tmp/repo/hello.py': [Errno 2] No such file or directory"
+  },
+  {
+   "line": 56,
+   "kind": "python",
+   "code": "import fire\n\nclass Calculator(object):\n  \"\"\"A simple calculator class.\"\"\"\n\n  def double(self, number):\n    return 2 * number\n\nif __name__ == '__main__':\n  fire.Fire(Calculator)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 71,
+   "kind": "shell",
+   "code": "python calculator.py double 10  # 20\npython calculator.py double --number=15  # 30",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": [
+  {
+   "line": 48,
+   "missing": "hello.py"
+  },
+  {
+   "line": 49,
+   "missing": "hello.py"
+  },
+  {
+   "line": 50,
+   "missing": "hello.py"
+  },
+  {
+   "line": 71,
+   "missing": "calculator.py"
+  },
+  {
+   "line": 72,
+   "missing": "calculator.py"
+  }
+ ]
+}

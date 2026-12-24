@@ -26,6 +26,8 @@ PYTHON_LANGS = {"python", "py", "python3", "pycon", "python-repl"}
 WINDOWS_LANGS = {"powershell", "ps1", "pwsh", "cmd", "bat", "batch", "dos"}
 # An unlabelled block counts as shell only if it clearly starts with a command.
 LOOKS_LIKE_SHELL = re.compile(r"\s*(\$ |pip3? |python3? |git clone |uv |pipx |conda )")
+# Install commands are often written inside a sentence instead of a code block.
+INLINE_INSTALL = re.compile(r"(\$ )?((python3? -m )?pip3? install \S.*)")
 
 SHELL_PROMPT = re.compile(r"^\s*(?:\([\w.-]+\)\s*)?[$%] ")  # "$ ", "(venv) $ "
 PYTHON_PROMPT = re.compile(r"^\s*(>>>|\.\.\.)( |$)")
@@ -75,11 +77,24 @@ def _is_relevant(headings: dict[int, str]) -> bool:
     return any(RELEVANT.search(t) for t in titles) and not any(IRRELEVANT.search(t) for t in titles)
 
 
+def _inline_installs(token, source: list[str]) -> list[Block]:
+    """Find `pip install x` commands written inside a paragraph."""
+    found = []
+    first, end = token.map
+    for child in token.children:
+        command = INLINE_INSTALL.fullmatch(child.content) if child.type == "code_inline" else None
+        if command:
+            line = next((n for n in range(first, end) if child.content in source[n]), first)
+            found.append(Block(line + 1, "shell", command[2]))
+    return found
+
+
 def extract(markdown: str) -> list[Block]:
     """Return the shell and Python blocks of installation and usage sections, in order."""
     tokens = MarkdownIt("commonmark").parse(markdown)
     headings: dict[int, str] = {}  # heading level -> title, for the current position
     seen_title = False
+    source = markdown.splitlines()
     blocks: list[Block] = []
 
     for i, token in enumerate(tokens):
@@ -93,7 +108,11 @@ def extract(markdown: str) -> list[Block]:
                 headings[level] = title
             continue
 
-        if token.type not in ("fence", "code_block") or not _is_relevant(headings):
+        if not _is_relevant(headings):
+            continue
+        if token.type == "inline" and tokens[i - 1].type != "heading_open":
+            blocks += _inline_installs(token, source)
+        if token.type not in ("fence", "code_block"):
             continue
 
         lang = _language(token.info)

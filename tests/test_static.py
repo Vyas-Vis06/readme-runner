@@ -16,7 +16,7 @@ class StaticTest(unittest.TestCase):
         self.assertEqual(self.findings("renamed-function"), [(6, "slugs.slugify")])
 
     def test_no_false_alarms_on_working_projects(self):
-        for name in ("ok-install", "ok-shell-state", "ok-skipped-steps"):
+        for name in ("ok-install", "ok-shell-state", "ok-skipped-steps", "ok-alternatives"):
             self.assertEqual(self.findings(name), [], name)
 
     def test_cannot_see_a_removed_option(self):

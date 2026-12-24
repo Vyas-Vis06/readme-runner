@@ -1,0 +1,97 @@
+{
+ "repo": "fastapi/fastapi",
+ "commit": "1144dfe85ab9b97d902588e1da50099c620b9a8a",
+ "readme": "README.md",
+ "verdict": "blocked",
+ "steps": [
+  {
+   "line": 134,
+   "kind": "shell",
+   "code": "uv add \"fastapi[standard]\"",
+   "status": "skipped",
+   "category": "needs uv",
+   "output": ""
+  },
+  {
+   "line": 152,
+   "kind": "python",
+   "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/\")\ndef read_root():\n    return {\"Hello\": \"World\"}\n\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int, q: str | None = None):\n    return {\"item_id\": item_id, \"q\": q}",
+   "status": "failed",
+   "category": "no-install-step",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 34, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 27, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 152, in <module>\n  File \"/tmp/repo/fastapi/__init__.py\", line 5, in <module>\n    from starlette import status as status\nModuleNotFoundError: No module named 'starlette'"
+  },
+  {
+   "line": 173,
+   "kind": "python",
+   "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/\")\nasync def read_root():\n    return {\"Hello\": \"World\"}\n\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int, q: str | None = None):\n    return {\"item_id\": item_id, \"q\": q}",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 201,
+   "kind": "shell",
+   "code": "uv run fastapi dev",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 276,
+   "kind": "python",
+   "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Item(BaseModel):\n    name: str\n    price: float\n    is_offer: bool | None = None\n\n\n@app.get(\"/\")\ndef read_root():\n    return {\"Hello\": \"World\"}\n\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int, q: str | None = None):\n    return {\"item_id\": item_id, \"q\": q}\n\n\n@app.put(\"/items/{item_id}\")\ndef update_item(item_id: int, item: Item):\n    return {\"item_name\": item.name, \"item_id\": item_id}",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 342,
+   "kind": "python",
+   "code": "item_id: int",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 348,
+   "kind": "python",
+   "code": "item: Item",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 405,
+   "kind": "python",
+   "code": "    return {\"item_name\": item.name, \"item_id\": item_id}",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 411,
+   "kind": "python",
+   "code": "        ... \"item_name\": item.name ...",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 417,
+   "kind": "python",
+   "code": "        ... \"item_price\": item.price ...",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 448,
+   "kind": "shell",
+   "code": "uv run fastapi deploy",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}
