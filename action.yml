@@ -1,0 +1,31 @@
+name: ReadmeRunner
+description: Run README install and usage steps as written and annotate the line that fails.
+inputs:
+  path:
+    description: Project folder
+    default: "."
+  readme:
+    description: README path inside the project folder
+    default: README.md
+  image:
+    description: Docker image to run the steps in
+    default: python:3.12
+  timeout:
+    description: Seconds allowed per run
+    default: "600"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      # Inputs go through env so their text can never be executed as shell code.
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_README: ${{ inputs.readme }}
+        INPUT_IMAGE: ${{ inputs.image }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        python3 -m venv "$RUNNER_TEMP/readmerunner"
+        "$RUNNER_TEMP/readmerunner/bin/pip" install --quiet "$ACTION_DIR"
+        "$RUNNER_TEMP/readmerunner/bin/readmerunner" "$INPUT_PATH" \
+          --readme "$INPUT_README" --image "$INPUT_IMAGE" --timeout "$INPUT_TIMEOUT"
