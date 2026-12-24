@@ -45,16 +45,15 @@ def _keep_shell_input(lines: list[str]) -> list[str]:
     """In a console transcript keep typed commands and blank out their output."""
     if not any(SHELL_PROMPT.match(line) for line in lines):
         return lines
-    kept, continued = [], False
+    kept, typing = [], False
     for line in lines:
         if SHELL_PROMPT.match(line):
-            text = SHELL_PROMPT.sub("", line)
-        elif continued:
-            text = re.sub(r"^> ", "", line)
+            text, typing = SHELL_PROMPT.sub("", line), True
+        elif typing and (line.startswith("> ") or kept[-1].endswith("\\")):
+            text = line.removeprefix("> ")  # bash shows "> " while a command is unfinished
         else:
-            text = ""  # output: blanked, not removed, so line numbers stay right
+            text, typing = "", False  # output: blanked, not removed, so line numbers stay right
         kept.append(text)
-        continued = text.endswith("\\")
     return kept
 
 
