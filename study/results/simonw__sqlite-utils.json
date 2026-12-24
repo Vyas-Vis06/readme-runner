@@ -1,0 +1,57 @@
+{
+ "repo": "simonw/sqlite-utils",
+ "commit": "ede1f8ff4d8b0c3de3559bebe92ee57c2d2bc564",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 30,
+   "kind": "shell",
+   "code": "pip install sqlite-utils",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting sqlite-utils\n  Downloading sqlite_utils-4.4-py3-none-any.whl.metadata (6.8 kB)\nCollecting click>=8.3.1 (from sqlite-utils)\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting click-default-group>=1.2.3 (from sqlite-utils)\n  Downloading click_default_group-1.2.4-py2.py3-none-any.whl.metadata (2.8 kB)\nCollecting pluggy (from sqlite-utils)\n  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)\nCollecting python-dateutil (from sqlite-utils)\n  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)\nCollecting sqlite-fts4 (from sqlite-utils)\n  Downloading sqlite_fts4-1.0.3-py3-none-any.whl.metadata (6.6 kB)\nCollecting tabulate (from sqlite-utils)\n  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)\nRequirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (from sqlite-utils) (25.0.1)\nCollecting tzdata (from python-dateutil->sqlite-utils)\n  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)\nDownloading sqlite_utils-4.4-py3-none-any.whl (119 kB)\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\nDownloading click_default_group-1.2.4-py2.py3-none-any.whl (4.1 kB)\nDownloading pluggy-1.7.0-py3-none-any.whl (27 kB)\nDownloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)\nDownloading sqlite_fts4-1.0.3-py3-none-any.whl (10.0 kB)\nDownloading tabulate-0.10.0-py3-none-any.whl (39 kB)\nDownloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\nInstalling collected packages: sqlite-fts4, tzdata, tabulate, pluggy, click, python-dateutil, click-default-group, sqlite-utils\nSuccessfully installed click-8.5.1 click-default-group-1.2.4 pluggy-1.7.0 python-dateutil-4.0.0 sqlite-fts4-1.0.3 sqlite-utils-4.4 tabulate-0.10.0 tzdata-2026.6"
+  },
+  {
+   "line": 40,
+   "kind": "shell",
+   "code": "sqlite-utils memory dogs.csv \"select * from t\"",
+   "status": "failed",
+   "category": "missing-file",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/home/.local/bin/sqlite-utils\", line 8, in <module>\n    sys.exit(cli())\n             ^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/click/core.py\", line 1653, in __call__\n    return self.main(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/click/core.py\", line 1560, in main\n    rv = self.invoke(ctx)\n         ^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/click/core.py\", line 2054, in invoke\n    return _process_result(sub_ctx.command.invoke(sub_ctx))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/click/core.py\", line 1414, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/click/core.py\", line 911, in invoke\n    return callback(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.local/lib/python3.12/site-packages/sqlite_utils/cli.py\", line 2247, in memory\n    fp = pathlib.Path(path).open(\"rb\") if should_close_fp else sys.stdin.buffer\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'dogs.csv'"
+  },
+  {
+   "line": 67,
+   "kind": "shell",
+   "code": "curl https://api.github.com/repos/simonw/sqlite-utils/releases \\\n    | sqlite-utils insert releases.db releases - --pk id",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 72,
+   "kind": "shell",
+   "code": "sqlite-utils insert dogs.db dogs dogs.csv --csv",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 76,
+   "kind": "shell",
+   "code": "cat dogs.csv | sqlite-utils memory - \"select name, age from stdin\"",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 85,
+   "kind": "python",
+   "code": "import sqlite_utils\ndb = sqlite_utils.Database(\"demo_database.db\")\n# This line creates a \"dogs\" table if one does not already exist:\ndb[\"dogs\"].insert_all([\n    {\"id\": 1, \"age\": 4, \"name\": \"Cleo\"},\n    {\"id\": 2, \"age\": 2, \"name\": \"Pancakes\"}\n], pk=\"id\")",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

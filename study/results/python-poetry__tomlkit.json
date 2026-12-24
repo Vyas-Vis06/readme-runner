@@ -1,0 +1,33 @@
+{
+ "repo": "python-poetry/tomlkit",
+ "commit": "3cbff92ce475dbf130bfd15ca4bb5609fac9d70d",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 44,
+   "kind": "shell",
+   "code": "uv add tomlkit",
+   "status": "failed",
+   "category": "missing-command",
+   "output": "/tmp/rr/driver.sh: line 63: uv: command not found"
+  },
+  {
+   "line": 50,
+   "kind": "shell",
+   "code": "uv pip install tomlkit",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 56,
+   "kind": "shell",
+   "code": "pip install tomlkit",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

@@ -1,0 +1,49 @@
+{
+ "repo": "tiangolo/sqlmodel",
+ "commit": "6fdfe76eaa1b10e796f6f02dd9ed66bf53da6826",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 71,
+   "kind": "shell",
+   "code": "uv add sqlmodel",
+   "status": "failed",
+   "category": "missing-command",
+   "output": "/tmp/rr/driver.sh: line 63: uv: command not found"
+  },
+  {
+   "line": 107,
+   "kind": "python",
+   "code": "from sqlmodel import Field, SQLModel\n\n\nclass Hero(SQLModel, table=True):\n    id: int | None = Field(default=None, primary_key=True)\n    name: str\n    secret_name: str\n    age: int | None = None",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 126,
+   "kind": "python",
+   "code": "hero_1 = Hero(name=\"Deadpond\", secret_name=\"Dive Wilson\")\nhero_2 = Hero(name=\"Spider-Boy\", secret_name=\"Pedro Parqueador\")\nhero_3 = Hero(name=\"Rusty-Man\", secret_name=\"Tommy Sharp\", age=48)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 150,
+   "kind": "python",
+   "code": "from sqlmodel import Field, Session, SQLModel, create_engine\n\n\nclass Hero(SQLModel, table=True):\n    id: int | None = Field(default=None, primary_key=True)\n    name: str\n    secret_name: str\n    age: int | None = None\n\n\nhero_1 = Hero(name=\"Deadpond\", secret_name=\"Dive Wilson\")\nhero_2 = Hero(name=\"Spider-Boy\", secret_name=\"Pedro Parqueador\")\nhero_3 = Hero(name=\"Rusty-Man\", secret_name=\"Tommy Sharp\", age=48)\n\n\nengine = create_engine(\"sqlite:///database.db\")\n\n\nSQLModel.metadata.create_all(engine)\n\nwith Session(engine) as session:\n    session.add(hero_1)\n    session.add(hero_2)\n    session.add(hero_3)\n    session.commit()",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 184,
+   "kind": "python",
+   "code": "from sqlmodel import Field, Session, SQLModel, create_engine, select\n\n\nclass Hero(SQLModel, table=True):\n    id: int | None = Field(default=None, primary_key=True)\n    name: str\n    secret_name: str\n    age: int | None = None\n\n\nengine = create_engine(\"sqlite:///database.db\")\n\nwith Session(engine) as session:\n    statement = select(Hero).where(Hero.name == \"Spider-Boy\")\n    hero = session.exec(statement).first()\n    print(hero)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

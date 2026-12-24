@@ -1,0 +1,41 @@
+{
+ "repo": "Delgan/loguru",
+ "commit": "4633610b8b1c9323c1676605a449ac4d9ab6d866",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 36,
+   "kind": "shell",
+   "code": "pip install loguru",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting loguru\n  Downloading loguru-0.8.0-py3-none-any.whl.metadata (23 kB)\nDownloading loguru-0.8.0-py3-none-any.whl (69 kB)\nInstalling collected packages: loguru\nSuccessfully installed loguru-0.8.0"
+  },
+  {
+   "line": 69,
+   "kind": "python",
+   "code": "from loguru import logger\n\nlogger.debug(\"That's it, beautiful and simple logging!\")",
+   "status": "passed",
+   "category": "",
+   "output": "2026-12-24 19:04:12.599 +00:00 | DEBUG    | __main__:<module>:71 - That's it, beautiful and simple logging!"
+  },
+  {
+   "line": 115,
+   "kind": "python",
+   "code": "logger.info(\"We discovered {} is the answer to {question}\", 42, question=\"everything\")",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 122,
+   "kind": "python",
+   "code": "version, feature = 3.14, \"t-strings\"\nlogger.debug(t\"If you're using Python {version:f}, prefer {feature} of course!\")",
+   "status": "failed",
+   "category": "syntax",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"README\", line 122\n    logger.debug(t\"If you're using Python {version:f}, prefer {feature} of course!\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax"
+  }
+ ],
+ "static": []
+}

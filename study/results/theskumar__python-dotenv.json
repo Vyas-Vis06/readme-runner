@@ -1,0 +1,89 @@
+{
+ "repo": "theskumar/python-dotenv",
+ "commit": "4fbc6ff07215367ece731006855e732d1405992c",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 25,
+   "kind": "shell",
+   "code": "pip install python-dotenv",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting python-dotenv\n  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)\nDownloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)\nInstalling collected packages: python-dotenv\nSuccessfully installed python-dotenv-1.2.4"
+  },
+  {
+   "line": 37,
+   "kind": "python",
+   "code": "from dotenv import load_dotenv\n\nload_dotenv()  # reads variables from a .env file and sets them in os.environ\n\n# Code of your application, which uses environment variables (e.g. from `os.environ` or\n# `os.getenv`) as if they came from the actual environment.",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 65,
+   "kind": "shell",
+   "code": "DOMAIN=example.org",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 66,
+   "kind": "shell",
+   "code": "ADMIN_EMAIL=admin@${DOMAIN}",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 67,
+   "kind": "shell",
+   "code": "ROOT_URL=${DOMAIN}/app",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 87,
+   "kind": "python",
+   "code": "from dotenv import dotenv_values\n\nconfig = dotenv_values(\".env\")  # config = {\"USER\": \"foo\", \"EMAIL\": \"foo@example.org\"}",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 95,
+   "kind": "python",
+   "code": "import os\nfrom dotenv import dotenv_values\n\nconfig = {\n    **dotenv_values(\".env.shared\"),  # load shared development variables\n    **dotenv_values(\".env.secret\"),  # load sensitive variables\n    **os.environ,  # override loaded values with environment variables\n}",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 112,
+   "kind": "python",
+   "code": "from io import StringIO\n\nfrom dotenv import load_dotenv\n\nconfig = StringIO(\"USER=foo\\nEMAIL=foo@example.org\")\nload_dotenv(stream=config)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 126,
+   "kind": "python",
+   "code": "%load_ext dotenv\n%dotenv",
+   "status": "failed",
+   "category": "syntax",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"README\", line 126\n    %load_ext dotenv\n    ^\nSyntaxError: invalid syntax"
+  },
+  {
+   "line": 133,
+   "kind": "python",
+   "code": "%dotenv relative/or/absolute/path/to/.env\n%dotenv ~/path/to/.env",
+   "status": "skipped",
+   "category": "needs user-specific value",
+   "output": ""
+  }
+ ],
+ "static": []
+}

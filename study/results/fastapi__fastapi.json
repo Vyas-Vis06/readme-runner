@@ -1,0 +1,97 @@
+{
+ "repo": "fastapi/fastapi",
+ "commit": "1144dfe85ab9b97d902588e1da50099c620b9a8a",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 134,
+   "kind": "shell",
+   "code": "uv add \"fastapi[standard]\"",
+   "status": "failed",
+   "category": "missing-command",
+   "output": "/tmp/rr/driver.sh: line 63: uv: command not found"
+  },
+  {
+   "line": 152,
+   "kind": "python",
+   "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/\")\ndef read_root():\n    return {\"Hello\": \"World\"}\n\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int, q: str | None = None):\n    return {\"item_id\": item_id, \"q\": q}",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 173,
+   "kind": "python",
+   "code": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/\")\nasync def read_root():\n    return {\"Hello\": \"World\"}\n\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int, q: str | None = None):\n    return {\"item_id\": item_id, \"q\": q}",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 201,
+   "kind": "shell",
+   "code": "uv run fastapi dev",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 276,
+   "kind": "python",
+   "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Item(BaseModel):\n    name: str\n    price: float\n    is_offer: bool | None = None\n\n\n@app.get(\"/\")\ndef read_root():\n    return {\"Hello\": \"World\"}\n\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int, q: str | None = None):\n    return {\"item_id\": item_id, \"q\": q}\n\n\n@app.put(\"/items/{item_id}\")\ndef update_item(item_id: int, item: Item):\n    return {\"item_name\": item.name, \"item_id\": item_id}",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 342,
+   "kind": "python",
+   "code": "item_id: int",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 348,
+   "kind": "python",
+   "code": "item: Item",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 405,
+   "kind": "python",
+   "code": "    return {\"item_name\": item.name, \"item_id\": item_id}",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 411,
+   "kind": "python",
+   "code": "        ... \"item_name\": item.name ...",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 417,
+   "kind": "python",
+   "code": "        ... \"item_price\": item.price ...",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 448,
+   "kind": "shell",
+   "code": "uv run fastapi deploy",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

@@ -1,0 +1,57 @@
+{
+ "repo": "borntyping/python-colorlog",
+ "commit": "868b53d31d3a0d7bfd1d96585dfba4627009073f",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 36,
+   "kind": "shell",
+   "code": "pip install colorlog",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting colorlog\n  Downloading colorlog-6.12.0-py3-none-any.whl.metadata (11 kB)\nDownloading colorlog-6.12.0-py3-none-any.whl (12 kB)\nInstalling collected packages: colorlog\nSuccessfully installed colorlog-6.12.0"
+  },
+  {
+   "line": 46,
+   "kind": "python",
+   "code": "import colorlog\n\nhandler = colorlog.StreamHandler()\nhandler.setFormatter(colorlog.ColoredFormatter())\n\nlogger = colorlog.getLogger('example')\nlogger.addHandler(handler)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 137,
+   "kind": "python",
+   "code": "from colorlog import ColoredFormatter\n\nformatter = ColoredFormatter(\n\t\"%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s\",\n\tlog_colors={\n\t\t\"DEBUG\": \"cyan\",\n\t\t\"INFO\": \"green\",\n\t\t\"WARNING\": \"yellow\",\n\t\t\"ERROR\": \"red\",\n\t\t\"CRITICAL\": \"red,bg_white\",\n\t}\n)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 165,
+   "kind": "python",
+   "code": "from colorlog import ColoredFormatter\n\nformatter = ColoredFormatter(\n\t\"%(log_color)s%(levelname)-8s%(reset)s %(message_log_color)s%(message)s\",\n\tsecondary_log_colors={\n\t\t'message': {\n\t\t\t'ERROR': 'red',\n\t\t\t'CRITICAL': 'red'\n\t\t}\n\t}\n)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 181,
+   "kind": "python",
+   "code": "logging.config.dictConfig({\n\t'formatters': {\n\t\t'colored': {\n\t\t\t'()': 'colorlog.ColoredFormatter',\n\t\t\t'format': \"%(log_color)s%(levelname)-8s%(reset)s %(blue)s%(message)s\"\n\t\t}\n\t}\n})",
+   "status": "failed",
+   "category": "incomplete-example",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 181, in <module>\nNameError: name 'logging' is not defined. Did you forget to import 'logging'?"
+  },
+  {
+   "line": 218,
+   "kind": "python",
+   "code": "import logging, colorlog\nTRACE = 5\nlogging.addLevelName(TRACE, 'TRACE')\nformatter = colorlog.ColoredFormatter(log_colors={'TRACE': 'yellow'})\nhandler = logging.StreamHandler()\nhandler.setFormatter(formatter)\nlogger = logging.getLogger('example')\nlogger.addHandler(handler)\nlogger.setLevel('TRACE')\nlogger.log(TRACE, 'a message using a custom level')",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

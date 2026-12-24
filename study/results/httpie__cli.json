@@ -1,0 +1,41 @@
+{
+ "repo": "httpie/cli",
+ "commit": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 77,
+   "kind": "shell",
+   "code": "https httpie.io/hello",
+   "status": "failed",
+   "category": "missing-command",
+   "output": "/tmp/rr/driver.sh: line 63: https: command not found"
+  },
+  {
+   "line": 83,
+   "kind": "shell",
+   "code": "http PUT pie.dev/put X-API-Token:123 name=John",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 89,
+   "kind": "shell",
+   "code": "http --offline pie.dev/post hello=offline",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 95,
+   "kind": "shell",
+   "code": "http -a USERNAME POST https://api.github.com/repos/httpie/cli/issues/83/comments body='HTTPie is awesome! :heart:'",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

@@ -1,0 +1,113 @@
+{
+ "repo": "python-humanize/humanize",
+ "commit": "5455ef847853c62582bcb03092e85b042ab45ad8",
+ "readme": "README.md",
+ "verdict": "pass",
+ "steps": [
+  {
+   "line": 64,
+   "kind": "shell",
+   "code": "python3 -m pip install --upgrade humanize",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nCollecting humanize\n  Downloading humanize-4.17.0-py3-none-any.whl.metadata (8.2 kB)\nDownloading humanize-4.17.0-py3-none-any.whl (133 kB)\nInstalling collected packages: humanize\nSuccessfully installed humanize-4.17.0"
+  },
+  {
+   "line": 70,
+   "kind": "shell",
+   "code": "git clone https://github.com/python-humanize/humanize",
+   "status": "passed",
+   "category": "",
+   "output": "Cloning into 'humanize'..."
+  },
+  {
+   "line": 71,
+   "kind": "shell",
+   "code": "cd humanize",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 72,
+   "kind": "shell",
+   "code": "python3 -m pip install -e .",
+   "status": "passed",
+   "category": "",
+   "output": "Defaulting to user installation because normal site-packages is not writeable\nObtaining file:///tmp/repo/humanize\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Installing backend dependencies: started\n  Installing backend dependencies: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: humanize\n  Building editable for humanize (pyproject.toml): started\n  Building editable for humanize (pyproject.toml): finished with status 'done'\n  Created wheel for humanize: filename=humanize-4.17.1.dev12-py3-none-any.whl size=4454 sha256=51d58b22d5931136a41b9e91d3c998232a73019b37637cc99ad7255bd75fe691\n  Stored in directory: /tmp/pip-ephem-wheel-cache-6aldfwkl/wheels/7d/08/c0/fa2f0742517d9e0fd86eadc87cac1cc8d0fd7a8f9ea1f80ce0\nSuccessfully built humanize\nInstalling collected packages: humanize\n  Attempting uninstall: humanize\n    Found existing installation: humanize 4.17.0\n    Uninstalling humanize-4.17.0:\n      Successfully uninstalled humanize-4.17.0\nSuccessfully installed humanize-4.17.1.dev12"
+  },
+  {
+   "line": 80,
+   "kind": "python",
+   "code": "import humanize\nhumanize.intcomma(12345)\n\nhumanize.intword(123455913)\n\nhumanize.intword(12345591313)\n\nhumanize.apnumber(4)\n\nhumanize.apnumber(41)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 96,
+   "kind": "python",
+   "code": "import humanize\nimport datetime as dt\nhumanize.naturalday(dt.datetime.now())\n\nhumanize.naturaldelta(dt.timedelta(seconds=1001))\n\nhumanize.naturalday(dt.datetime.now() - dt.timedelta(days=1))\n\nhumanize.naturalday(dt.date(2007, 6, 5))\n\nhumanize.naturaldate(dt.date(2007, 6, 5))\n\nhumanize.naturaltime(dt.datetime.now() - dt.timedelta(seconds=1))\n\nhumanize.naturaltime(dt.datetime.now() - dt.timedelta(seconds=3600))",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 117,
+   "kind": "python",
+   "code": "import humanize\nimport datetime as dt\ndelta = dt.timedelta(seconds=3633, days=2, microseconds=123000)\nhumanize.precisedelta(delta)\n\nhumanize.precisedelta(delta, minimum_unit=\"microseconds\")\n\nhumanize.precisedelta(delta, suppress=[\"days\"], format=\"%0.4f\")",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 133,
+   "kind": "python",
+   "code": "import humanize\nimport datetime as dt\nhumanize.naturaldelta(dt.timedelta(seconds=2))",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 140,
+   "kind": "python",
+   "code": "delta = dt.timedelta(milliseconds=4)\nhumanize.naturaldelta(delta)\n\nhumanize.naturaldelta(delta, minimum_unit=\"milliseconds\")\n\nhumanize.naturaldelta(delta, minimum_unit=\"microseconds\")",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 150,
+   "kind": "python",
+   "code": "humanize.naturaltime(delta)\n\nhumanize.naturaltime(delta, minimum_unit=\"milliseconds\")\n\nhumanize.naturaltime(delta, minimum_unit=\"microseconds\")",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 161,
+   "kind": "python",
+   "code": "import humanize\nhumanize.naturalsize(1_000_000)\n\nhumanize.naturalsize(1_000_000, binary=True)\n\nhumanize.naturalsize(1_000_000, gnu=True)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 173,
+   "kind": "python",
+   "code": "import humanize\nhumanize.fractional(1/3)\n\nhumanize.fractional(1.5)\n\nhumanize.fractional(0.3)\n\nhumanize.fractional(0.333)\n\nhumanize.fractional(1)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 189,
+   "kind": "python",
+   "code": "import humanize\nhumanize.scientific(0.3)\n\nhumanize.scientific(500)\n\nhumanize.scientific(\"20000\")\n\nhumanize.scientific(1**10)\n\nhumanize.scientific(1**10, precision=1)\n\nhumanize.scientific(1**10, precision=0)",
+   "status": "passed",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

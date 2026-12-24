@@ -1,0 +1,25 @@
+{
+ "repo": "psf/black",
+ "commit": "4f532033590f2d116c921e9572df98036193ff19",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 54,
+   "kind": "shell",
+   "code": "black {source_file_or_directory}",
+   "status": "failed",
+   "category": "missing-command",
+   "output": "/tmp/rr/driver.sh: line 63: black: command not found"
+  },
+  {
+   "line": 60,
+   "kind": "shell",
+   "code": "python -m black {source_file_or_directory}",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}

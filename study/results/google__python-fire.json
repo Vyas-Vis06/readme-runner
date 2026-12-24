@@ -1,0 +1,62 @@
+{
+ "repo": "google/python-fire",
+ "commit": "716bbc23d7eca949fdb682172283c8d18f742cb6",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 36,
+   "kind": "python",
+   "code": "import fire\n\ndef hello(name=\"World\"):\n  return \"Hello %s!\" % name\n\nif __name__ == '__main__':\n  fire.Fire(hello)",
+   "status": "failed",
+   "category": "missing-dependency",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 36, in <module>\n  File \"/tmp/repo/fire/__init__.py\", line 17, in <module>\n    from fire.core import Fire\n  File \"/tmp/repo/fire/core.py\", line 63, in <module>\n    from fire import formatting\n  File \"/tmp/repo/fire/formatting.py\", line 18, in <module>\n    import termcolor\nModuleNotFoundError: No module named 'termcolor'"
+  },
+  {
+   "line": 48,
+   "kind": "shell",
+   "code": "python hello.py  # Hello World!\npython hello.py --name=David  # Hello David!\npython hello.py --help  # Shows usage information.",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 56,
+   "kind": "python",
+   "code": "import fire\n\nclass Calculator(object):\n  \"\"\"A simple calculator class.\"\"\"\n\n  def double(self, number):\n    return 2 * number\n\nif __name__ == '__main__':\n  fire.Fire(Calculator)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 71,
+   "kind": "shell",
+   "code": "python calculator.py double 10  # 20\npython calculator.py double --number=15  # 30",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": [
+  {
+   "line": 48,
+   "missing": "hello.py"
+  },
+  {
+   "line": 49,
+   "missing": "hello.py"
+  },
+  {
+   "line": 50,
+   "missing": "hello.py"
+  },
+  {
+   "line": 71,
+   "missing": "calculator.py"
+  },
+  {
+   "line": 72,
+   "missing": "calculator.py"
+  }
+ ]
+}

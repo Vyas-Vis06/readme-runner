@@ -1,0 +1,30 @@
+{
+ "repo": "pallets/click",
+ "commit": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 24,
+   "kind": "python",
+   "code": "import click\n\n@click.command()\n@click.option(\"--count\", default=1, help=\"Number of greetings.\")\n@click.option(\"--name\", prompt=\"Your name\", help=\"The person to greet.\")\ndef hello(count, name):\n    \"\"\"Simple program that greets NAME for a total of COUNT times.\"\"\"\n    for _ in range(count):\n        click.echo(f\"Hello, {name}!\")\n\nif __name__ == '__main__':\n    hello()",
+   "status": "failed",
+   "category": "missing-dependency",
+   "output": "Traceback (most recent call last):\n  File \"/tmp/rr/pyrun.py\", line 31, in <module>\n    run(current)\n  File \"/tmp/rr/pyrun.py\", line 24, in run\n    exec(compile(handle.read(), \"README\", \"exec\"), namespace)\n  File \"README\", line 24, in <module>\nModuleNotFoundError: No module named 'click'"
+  },
+  {
+   "line": 39,
+   "kind": "shell",
+   "code": "python hello.py --count=3",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": [
+  {
+   "line": 39,
+   "missing": "hello.py"
+  }
+ ]
+}

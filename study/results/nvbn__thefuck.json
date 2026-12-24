@@ -1,0 +1,89 @@
+{
+ "repo": "nvbn/thefuck",
+ "commit": "c7e7e1d884d3bb241ea6448f72a989434c2a35ec",
+ "readme": "README.md",
+ "verdict": "defect",
+ "steps": [
+  {
+   "line": 120,
+   "kind": "shell",
+   "code": "brew install thefuck",
+   "status": "skipped",
+   "category": "other platform",
+   "output": ""
+  },
+  {
+   "line": 125,
+   "kind": "shell",
+   "code": "sudo apt update",
+   "status": "skipped",
+   "category": "needs root",
+   "output": ""
+  },
+  {
+   "line": 126,
+   "kind": "shell",
+   "code": "sudo apt install python3-dev python3-pip python3-setuptools",
+   "status": "skipped",
+   "category": "needs root",
+   "output": ""
+  },
+  {
+   "line": 127,
+   "kind": "shell",
+   "code": "pip3 install thefuck --user",
+   "status": "passed",
+   "category": "",
+   "output": "Collecting thefuck\n  Downloading thefuck-3.32-py2.py3-none-any.whl.metadata (28 kB)\nCollecting psutil (from thefuck)\n  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)\nCollecting colorama (from thefuck)\n  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)\nCollecting six (from thefuck)\n  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)\nCollecting decorator (from thefuck)\n  Downloading decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)\nCollecting pyte (from thefuck)\n  Downloading pyte-0.8.2-py3-none-any.whl.metadata (3.0 kB)\nCollecting wcwidth (from pyte->thefuck)\n  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)\nDownloading thefuck-3.32-py2.py3-none-any.whl (127 kB)\nDownloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nDownloading decorator-5.3.2-py3-none-any.whl (11 kB)\nDownloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)\nDownloading pyte-0.8.2-py3-none-any.whl (31 kB)\nDownloading six-1.17.0-py2.py3-none-any.whl (11 kB)\nDownloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 827.3/827.3 kB 107.8 MB/s eta 0:00:00\nInstalling collected packages: wcwidth, six, psutil, decorator, colorama, pyte, thefuck\nSuccessfully installed colorama-0.4.6 decorator-5.3.2 psutil-7.2.2 pyte-0.8.2 six-1.17.0 thefuck-3.32 wcwidth-0.9.6"
+  },
+  {
+   "line": 132,
+   "kind": "shell",
+   "code": "pkg install thefuck",
+   "status": "failed",
+   "category": "missing-command",
+   "output": "/tmp/rr/driver.sh: line 63: pkg: command not found"
+  },
+  {
+   "line": 137,
+   "kind": "shell",
+   "code": "crew install thefuck",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 148,
+   "kind": "shell",
+   "code": "pip install thefuck",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 158,
+   "kind": "shell",
+   "code": "eval $(thefuck --alias)\n# You can use whatever you want as an alias, like for Mondays:\neval $(thefuck --alias FUCK)",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 171,
+   "kind": "shell",
+   "code": "fuck --yeah",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  },
+  {
+   "line": 177,
+   "kind": "shell",
+   "code": "fuck -r",
+   "status": "not run",
+   "category": "",
+   "output": ""
+  }
+ ],
+ "static": []
+}
